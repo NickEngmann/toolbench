@@ -96,7 +96,7 @@ function publishPerfectRun(): void {
     const turns = Object.entries(recorded)
         .map(([turn, { camera, view }]) => ({
             turn: Number(turn),
-            mode: camera.state.controls?.exposureProgram?.value ?? '',
+            mode: [camera.state.controls?.photoVideoMode?.value, camera.state.controls?.exposureMode?.value].filter(Boolean).join(' '),
             iso: camera.state.settings.iso ?? '',
             shutterSpeed: camera.state.settings.shutterSpeed ?? '',
             aperture: camera.state.settings.aperture ?? '',

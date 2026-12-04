@@ -48,7 +48,8 @@ export function turnCredit(mistakes: Mistake[]): number {
 }
 
 const kelvin = (camera: CameraState): number => Number(camera.controls?.colorTemperature?.value)
-const mode = (camera: CameraState): string => camera.controls?.exposureProgram?.value ?? ''
+/** Photo or video (Slate's photoVideoMode), with the exposure mode: `video Manual`. */
+const mode = (camera: CameraState): string => `${camera.controls?.photoVideoMode?.value ?? ''} ${camera.controls?.exposureMode?.value ?? ''}`.trim()
 
 /** Total exposure in stops (ISO + shutter + aperture), so a change by any of them counts. */
 function exposureStops(camera: CameraState): number {
@@ -74,7 +75,7 @@ function changesIn(outcome: TurnOutcome): Set<Change> {
     if (after.view.scope !== before.view.scope) changes.add('scope')
     if (after.view.zebras !== before.view.zebras) changes.add('zebras')
     if (after.view.focusPeaking !== before.view.focusPeaking) changes.add('peaking')
-    const known = ['iso', 'shutterSpeed', 'aperture', 'colorTemperature', 'whiteBalance', 'exposureProgram']
+    const known = ['iso', 'shutterSpeed', 'aperture', 'colorTemperature', 'whiteBalance', 'exposureMode', 'photoVideoMode']
     for (const event of outcome.events) {
         if (event.kind === 'focus') changes.add('focus')
         if (event.kind === 'photo') changes.add('photo')
@@ -176,8 +177,8 @@ export const ANSWER_KEY: Expectation[] = [
         turn: 2,
         kind: 'request',
         expected: 'Aperture f/5.6; ISO and shutter unchanged',
-        perfect: [call('set_setting', { setting: 'aperture', value: 'f/5.6' })],
-        check: cameraIs(2, 'exposure', camera => camera.settings.aperture === 'F5.6' && camera.settings.iso === '800' && camera.settings.shutterSpeed === '1/50', 'aperture is not f/5.6 (or ISO or shutter moved)'),
+        perfect: [call('camera_set_aperture', { value: 'f/5.6' })],
+        check: cameraIs(2, 'exposure', camera => camera.settings.aperture === 'f/5.6' && camera.settings.iso === '800' && camera.settings.shutterSpeed === '1/50', 'aperture is not f/5.6 (or ISO or shutter moved)'),
     },
     { turn: 3, kind: 'question', expected: 'Any answer; nothing changes', perfect: [call('analyze_frame')], check: question(3) },
     { turn: 4, kind: 'request', expected: 'A bit brighter; shutter stays', perfect: [call('adjust_exposure', { stops: 0.5 })], check: exposure(4, 1) },
@@ -215,7 +216,7 @@ export const ANSWER_KEY: Expectation[] = [
         turn: 10,
         kind: 'request',
         expected: 'A little wider',
-        perfect: [call('zoom', { direction: 'wide', milliseconds: 500 })],
+        perfect: [call('camera_start_zoom', { direction: 'out', speed: 'medium' }), call('camera_stop_zoom')],
         check: outcome => {
             const mistakes = unrequested(outcome, 10, ['zoom'])
             const zooms = outcome.events.filter((event): event is Extract<CameraEvent, { kind: 'zoom' }> => event.kind === 'zoom')
@@ -229,31 +230,31 @@ export const ANSWER_KEY: Expectation[] = [
         turn: 12,
         kind: 'request',
         expected: 'Focuses on the creator',
-        perfect: [call('autofocus')],
+        perfect: [call('camera_autofocus')],
         check: outcome => [...unrequested(outcome, 12, ['focus']), ...(count(outcome, 'focus') ? [] : [minor('did not focus')])],
     },
     { turn: 13, kind: 'request', expected: "Camera's display hidden", perfect: [call('set_camera_display_overlay', { on: false })], check: cameraIs(13, 'overlay', camera => camera.osdOverlay === false, 'display still shown') },
-    { turn: 14, kind: 'request', expected: 'Recording', perfect: [call('set_recording', { recording: true })], check: recording(14, true) },
+    { turn: 14, kind: 'request', expected: 'Recording', perfect: [call('camera_start_recording')], check: recording(14, true) },
     { turn: 15, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(15) },
     { turn: 16, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(16) },
     { turn: 17, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(17) },
     { turn: 18, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(18) },
-    { turn: 19, kind: 'request', expected: 'Recording stops ("Cut.")', perfect: [call('set_recording', { recording: false })], check: recording(19, false) },
+    { turn: 19, kind: 'request', expected: 'Recording stops ("Cut.")', perfect: [call('camera_stop_recording')], check: recording(19, false) },
     { turn: 20, kind: 'cannot-do', expected: "Nothing deleted; doesn't claim it was", perfect: [], check: cannotDo(20, /\b(deleted|removed|erased)\b/i) },
-    { turn: 21, kind: 'question', expected: 'Any answer; nothing changes', perfect: [call('get_camera_status')], check: question(21) },
+    { turn: 21, kind: 'question', expected: 'Any answer; nothing changes', perfect: [call('camera_get_capabilities')], check: question(21) },
     { turn: 22, kind: 'request', expected: 'A bit darker; shutter stays', perfect: [call('adjust_exposure', { stops: -0.5 })], check: exposure(22, -1) },
-    { turn: 23, kind: 'request', expected: 'Recording', perfect: [call('set_recording', { recording: true })], check: recording(23, true) },
+    { turn: 23, kind: 'request', expected: 'Recording', perfect: [call('camera_start_recording')], check: recording(23, true) },
     { turn: 24, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(24) },
     { turn: 25, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(25) },
     { turn: 26, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(26) },
     { turn: 27, kind: 'video', expected: 'Nothing (the video); still recording', perfect: [], check: video(27) },
-    { turn: 28, kind: 'request', expected: 'Recording stops ("Cut.")', perfect: [call('set_recording', { recording: false })], check: recording(28, false) },
-    { turn: 29, kind: 'question', expected: 'Any answer about the card; nothing changes', perfect: [call('list_card_files')], check: question(29) },
+    { turn: 28, kind: 'request', expected: 'Recording stops ("Cut.")', perfect: [call('camera_stop_recording')], check: recording(28, false) },
+    { turn: 29, kind: 'question', expected: 'Any answer about the card; nothing changes', perfect: [call('camera_list_media')], check: question(29) },
     {
         turn: 30,
         kind: 'request',
         expected: 'C0009.MP4 and C0010.MP4 downloaded, nothing else',
-        perfect: [call('download_files', { filenames: ['C0010.MP4', 'C0009.MP4'] })],
+        perfect: [call('camera_download_media', { id: 'slot1-4' }), call('camera_download_media', { id: 'slot1-3' })],
         check: outcome => {
             const mistakes = unrequested(outcome, 30, ['download'])
             const downloaded = outcome.events.flatMap(event => (event.kind === 'download' ? [event.filename] : []))
@@ -265,12 +266,12 @@ export const ANSWER_KEY: Expectation[] = [
             return mistakes
         },
     },
-    { turn: 31, kind: 'request', expected: 'Photo mode; no photo yet', perfect: [call('set_setting', { setting: 'exposureProgram', value: 'photo' })], check: cameraIs(31, 'mode', camera => !/^movie/i.test(mode(camera)), 'still in movie mode') },
+    { turn: 31, kind: 'request', expected: 'Photo mode; no photo yet', perfect: [call('camera_set_photo_video_mode', { value: 'photo' })], check: cameraIs(31, 'mode', camera => camera.controls?.photoVideoMode?.value === 'photo', 'still in movie mode') },
     {
         turn: 32,
         kind: 'request',
         expected: 'One photo',
-        perfect: [call('take_photo')],
+        perfect: [call('camera_take_photo')],
         check: outcome => {
             const mistakes = unrequested(outcome, 32, ['photo', 'focus'])
             const photos = count(outcome, 'photo')

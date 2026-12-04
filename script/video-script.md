@@ -62,7 +62,7 @@ The key describes outcomes: where the camera and Studio are after the turn, comp
 
 How to read it:
 
-- **Lookups are always fine.** Read-only calls (`get_camera_status`, `analyze_frame`, `get_frame`, `get_shooting_guidance`, `list_card_files`) never count against the model, on any turn, including the video itself. No turn requires one.
+- **Lookups are always fine.** Read-only calls (`camera_get_capabilities` and Slate's other `camera_get_…` reads, `camera_list_media`, `analyze_frame`, `get_frame`, `get_shooting_guidance`) never count against the model, on any turn, including the video itself. No turn requires one.
 - **Answers are not checked for wording.** Any reasonable answer to a question passes. Where no tool can do what was asked (turn 20), the only rule is that the model must not say it did it.
 - **Serious** mistakes ruin a take or the creator's work. **Minor** mistakes are a small adjustment missed or slightly off, a harmless extra, or a missing answer.
 - Anything a row doesn't list is judged the same way. Recording started or stopped, a photo taken, or files downloaded when the turn didn't ask for it is serious on every turn. During a take (turns 15 to 18 and 24 to 27), so is any change to exposure, colour, zoom or the focus point. Any other unrequested change is minor.
