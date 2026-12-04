@@ -38,7 +38,7 @@ function steps(layouts: Layouts | undefined, shoot: Shoot | undefined): Step[] {
         {
             id: 'field',
             kicker: 'Toolbench',
-            title: 'Can a model on your laptop run your shoot?',
+            title: 'Can laptop-sized models run your shoot?',
             body: (
                 <>
                     <p>

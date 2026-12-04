@@ -407,6 +407,7 @@ async function runDetails(): Promise<Record<string, unknown>> {
         version: RESULTS_VERSION,
         date: new Date().toISOString(),
         hardware: {
+            name: command('system_profiler', 'SPHardwareDataType').match(/Model Name:\s*(.+)/)?.[1]?.trim(), // "Mac Studio", as About This Mac says
             machine: command('sysctl', '-n', 'hw.model'),
             chip: command('sysctl', '-n', 'machdep.cpu.brand_string'),
             memoryGigabytes: Number(command('sysctl', '-n', 'hw.memsize')) / 2 ** 30,

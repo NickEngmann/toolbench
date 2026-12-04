@@ -88,7 +88,7 @@ export interface ModelSummary {
 
 export interface RunDetails {
     date?: string
-    hardware?: { machine?: string; chip?: string; memoryGigabytes?: number; macOS?: string }
+    hardware?: { name?: string; machine?: string; chip?: string; memoryGigabytes?: number; macOS?: string }
     input?: { turns?: number; tools?: { count?: number; commit?: string } }
     method?: Record<string, string>
     dropped?: { name: string; why: string }[]
