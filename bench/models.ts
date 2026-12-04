@@ -12,7 +12,7 @@ export const CACHE_DIRECTORY = process.env.BENCH_CACHE ?? join(homedir(), '.cach
 export const LLAMA_CPP_RELEASE = 'b12283'
 export const LLAMA_SERVER_BINARY = join(CACHE_DIRECTORY, 'llama.cpp', 'llama-server')
 /**
- * Approved exception: a model no llama.cpp release can load yet runs on the build its GGUF's publisher ships.
+ * Approved exceptions: a model the pinned release cannot load runs on the first build that can (its GGUF publisher's fork, or a newer release).
  * Inkling 2 Mini needs looped layers and per-expert NVFP4 scales, which are only in Unsloth's fork
  * (https://github.com/unslothai/llama.cpp/releases/tag/b12588-mix-c0c3de8, as https://unsloth.ai/docs/models/inkling-2-mini
  * says; upstream: ggml-org/llama.cpp#32695). It lives beside the pinned release, in `llama.cpp-unsloth`. Drop the
@@ -20,6 +20,9 @@ export const LLAMA_SERVER_BINARY = join(CACHE_DIRECTORY, 'llama.cpp', 'llama-ser
  */
 export const OTHER_ENGINES: Record<string, { release: string; binary: string }> = {
     'inkling-2-mini': { release: 'b12588-mix-c0c3de8 (Unsloth fork)', binary: join(CACHE_DIRECTORY, 'llama.cpp-unsloth', 'llama-server') },
+    // Qwen4's tokenizer ('qwen4' pre-tokenizer) arrived in ggml-org/llama.cpp#33626, first released in b12973 (2026-12-03);
+    // the pinned release and Unsloth's fork refuse it. Lives in `llama.cpp-b12973`.
+    'qwen4-35b-a3b': { release: 'b12973', binary: join(CACHE_DIRECTORY, 'llama.cpp-b12973', 'llama-server') },
 }
 /** The server a model runs on, and what that build is called. */
 export const engineFor = (id: string): { release: string; binary: string } => OTHER_ENGINES[id] ?? { release: LLAMA_CPP_RELEASE, binary: LLAMA_SERVER_BINARY }
