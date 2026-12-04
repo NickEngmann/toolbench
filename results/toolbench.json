@@ -1,7 +1,7 @@
 {
   "benchmark": "toolbench",
   "version": 1,
-  "date": "2026-12-04T12:02:32.117Z",
+  "date": "2026-12-04T12:19:23.365Z",
   "hardware": {
     "name": "Mac Studio",
     "machine": "Mac17,15",
@@ -20,7 +20,7 @@
     "turns": 33,
     "tools": {
       "source": "darkgrade/darkgrade apps/studio/src/main/tools/studio-tools.ts",
-      "commit": "eadf977abc1fc9cf98693b59ea66b7176cca1f26",
+      "commit": "f6547c63eab39b49a5b4bff2692fc178ecdb75cf",
       "count": 96
     }
   },
@@ -4696,6 +4696,10 @@
       "name": "Nemotron Labs Dory 1.0 4B (Q5_K_M)",
       "error": "Couldn't run: llama.cpp b12283 doesn't support this model's architecture (\"dory\") yet.",
       "maker": "NVIDIA"
+    },
+    {
+      "error": "~/.cache/darkgrade-bench/toolbench/llama.cpp/llama-server exited with code 1; see ./results/raw/qwen4-35b-a3b.server.log",
+      "id": "qwen4-35b-a3b"
     }
   ]
 }
