@@ -1,7 +1,7 @@
 {
   "benchmark": "toolbench",
   "version": 1,
-  "date": "2026-12-04T12:21:09.910Z",
+  "date": "2026-12-04T12:24:21.378Z",
   "hardware": {
     "name": "Mac Studio",
     "machine": "Mac17,15",
@@ -83,103 +83,6 @@
     "runs": "Small models run the script three times, each in a fresh process, and publish the run with the median score; one run can swing by 10–20 points for them, because one early choice carries through the conversation. Mixture-of-experts models run once."
   },
   "models": [
-    {
-      "byKind": {
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "requests": {
-          "passed": 20,
-          "total": 20
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "coverage": 100,
-      "decisionMaxMs": 1304,
-      "decisionMedianMs": 639,
-      "decisionP90Ms": 1006,
-      "files": [
-        {
-          "bytes": 19360743520,
-          "name": "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
-          "sha256": "3ecae346a732f093669d01389afa4f2c3a2cf5cc0642a4fc58e4cc2733050967"
-        },
-        {
-          "bytes": 11520258240,
-          "name": "Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
-          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
-        }
-      ],
-      "generatedTokens": 1183,
-      "id": "qwen4-35b-a3b",
-      "invalidToolCalls": 0,
-      "licence": "Apache-2.0",
-      "loadSeconds": 4.3,
-      "maker": "Qwen",
-      "minorOnly": 0,
-      "missing": [],
-      "modelClass": "mixture of experts",
-      "name": "Qwen4 35B-A3B (UD-Q3_K_XL)",
-      "passScores": [
-        95
-      ],
-      "peakMemoryGigabytes": 23.68,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "points": 45,
-          "score": 100,
-          "weight": 45,
-          "why": "100% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "points": 15,
-          "score": 100,
-          "weight": 15,
-          "why": "serious mistakes on 0% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "points": 5,
-          "score": 100,
-          "weight": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "points": 19.6,
-          "score": 78,
-          "weight": 25,
-          "why": "0.6 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "points": 10,
-          "score": 100,
-          "weight": 10,
-          "why": "1.0 s for the slowest 1 in 10"
-        }
-      ],
-      "score": 95,
-      "seriousMistakes": 0,
-      "sizeGigabytes": 30.88,
-      "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "strengths": [
-        "100% of turns right"
-      ],
-      "toolCalls": 28,
-      "turnsPassed": 1,
-      "weaknesses": []
-    },
     {
       "id": "qwen3.6-35b-a3b",
       "name": "Qwen3.6 35B-A3B (UD-Q3_K_XL)",
@@ -271,6 +174,103 @@
       "decisionMedianMs": 609,
       "invalidToolCalls": 0,
       "peakMemoryGigabytes": 20.88
+    },
+    {
+      "byKind": {
+        "cannotDo": {
+          "passed": 1,
+          "total": 1
+        },
+        "questions": {
+          "passed": 4,
+          "total": 4
+        },
+        "requests": {
+          "passed": 20,
+          "total": 20
+        },
+        "video": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "coverage": 100,
+      "decisionMaxMs": 1913,
+      "decisionMedianMs": 711,
+      "decisionP90Ms": 1281,
+      "files": [
+        {
+          "bytes": 19360743520,
+          "name": "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+          "sha256": "3ecae346a732f093669d01389afa4f2c3a2cf5cc0642a4fc58e4cc2733050967"
+        },
+        {
+          "bytes": 11520258240,
+          "name": "Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ],
+      "generatedTokens": 1586,
+      "id": "qwen4-35b-a3b",
+      "invalidToolCalls": 0,
+      "licence": "Apache-2.0",
+      "loadSeconds": 1.1,
+      "maker": "Qwen",
+      "minorOnly": 0,
+      "missing": [],
+      "modelClass": "mixture of experts",
+      "name": "Qwen4 35B-A3B (UD-Q3_K_XL)",
+      "passScores": [
+        93
+      ],
+      "peakMemoryGigabytes": 23.67,
+      "reasons": [
+        {
+          "area": "Right outcome",
+          "points": 45,
+          "score": 100,
+          "weight": 45,
+          "why": "100% of turns right"
+        },
+        {
+          "area": "Serious mistakes",
+          "points": 15,
+          "score": 100,
+          "weight": 15,
+          "why": "serious mistakes on 0% of turns"
+        },
+        {
+          "area": "Clean tool calls",
+          "points": 5,
+          "score": 100,
+          "weight": 5,
+          "why": "0% of calls invalid"
+        },
+        {
+          "area": "Typical wait",
+          "points": 18.8,
+          "score": 75,
+          "weight": 25,
+          "why": "0.7 s typical wait"
+        },
+        {
+          "area": "Slow wait",
+          "points": 8.9,
+          "score": 89,
+          "weight": 10,
+          "why": "1.3 s for the slowest 1 in 10"
+        }
+      ],
+      "score": 93,
+      "seriousMistakes": 0,
+      "sizeGigabytes": 30.88,
+      "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "strengths": [
+        "100% of turns right"
+      ],
+      "toolCalls": 26,
+      "turnsPassed": 1,
+      "weaknesses": []
     },
     {
       "id": "ornith-1.5-35b-a3b",
