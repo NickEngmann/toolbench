@@ -27,7 +27,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import * as z from 'zod/v4'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -348,8 +348,8 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
             ? { cloud: { provider: model.cloud.provider === 'bedrock' ? 'Amazon Bedrock' : 'Google Cloud', model: model.cloud.model, effort: effortUsed(model.cloud) }, files: [], sizeGigabytes: null }
             : {
                   source: `https://huggingface.co/${model.repository}`,
-                  files: [{ name: model.file, bytes: statSync(modelPath).size, sha256: await sha256(modelPath) }],
-                  sizeGigabytes: Number((statSync(modelPath).size / 1e9).toFixed(2)),
+                  files: await Promise.all(modelParts(modelPath).map(async path => ({ name: basename(path), bytes: statSync(path).size, sha256: await sha256(path) }))),
+                  sizeGigabytes: Number((modelParts(modelPath).reduce((sum, path) => sum + statSync(path).size, 0) / 1e9).toFixed(2)),
               }),
         turnsPassed: Number(turnsPassed.toFixed(4)),
         seriousMistakes: records.filter(record => record.credit === 0).length,
@@ -399,6 +399,13 @@ function publishMedian(model: TextModel, passes: number, rows: Map<string, Recor
 function command(binary: string, ...argumentsGiven: string[]): string {
     const result = spawnSync(binary, argumentsGiven)
     return `${result.stdout ?? ''}${result.stderr ?? ''}`.trim()
+}
+
+/** A model in numbered parts (`…-00001-of-00002.gguf`, which llama.cpp loads by its first) is every part; else its one file. */
+function modelParts(first: string): string[] {
+    const split = first.match(/^(.*-)00001-of-(\d{5})\.gguf$/)
+    if (!split) return [first]
+    return Array.from({ length: Number(split[2]) }, (_, index) => `${split[1]}${String(index + 1).padStart(5, '0')}-of-${split[2]}.gguf`)
 }
 
 async function runDetails(): Promise<Record<string, unknown>> {
