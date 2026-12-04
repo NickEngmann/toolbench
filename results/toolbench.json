@@ -1,26 +1,27 @@
 {
   "benchmark": "toolbench",
   "version": 1,
-  "date": "2026-11-20T23:43:33.052Z",
+  "date": "2026-12-04T12:02:32.117Z",
   "hardware": {
-    "machine": "Mac17,14",
-    "chip": "Apple M5 Max",
-    "memoryGigabytes": 36,
-    "cores": 18,
-    "macOS": "27.0.1 (26A434)"
+    "name": "Mac Studio",
+    "machine": "Mac17,15",
+    "chip": "Apple M5 Ultra",
+    "memoryGigabytes": 512,
+    "cores": 36,
+    "macOS": "27.2.1 (26B131)"
   },
   "engines": {
     "llamaServer": "version: 0.9.0-dev (build 12283, commit f3b407ca1)",
-    "harness": "bun 1.4.4"
+    "harness": "bun 1.4.5"
   },
   "input": {
     "script": "script/video-script.md",
-    "scriptSha256": "afd8d7441d74eae920491c7f2d79c3355e8d0668ff8164538f3ee2b7a0b52ce0",
+    "scriptSha256": "e065737948781d45b6284442c19b43ba707c1867b2eced0cdab87f8c5fe12590",
     "turns": 33,
     "tools": {
       "source": "darkgrade/darkgrade apps/studio/src/main/tools/studio-tools.ts",
-      "commit": "445ca938a78410059f5314d319babf2df69bbd9b",
-      "count": 18
+      "commit": "eadf977abc1fc9cf98693b59ea66b7176cca1f26",
+      "count": 96
     }
   },
   "dropped": [
@@ -84,55 +85,7 @@
   "models": [
     {
       "id": "qwen3.6-35b-a3b",
-      "score": 92,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 100,
-          "points": 45,
-          "why": "100% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 100,
-          "points": 15,
-          "why": "serious mistakes on 0% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 72,
-          "points": 18.1,
-          "why": "0.8 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 88,
-          "points": 8.8,
-          "why": "1.3 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "100% of turns right"
-      ],
-      "weaknesses": [],
       "name": "Qwen3.6 35B-A3B (UD-Q3_K_XL)",
-      "modelClass": "mixture of experts",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
       "files": [
         {
           "name": "Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf",
@@ -140,39 +93,179 @@
           "sha256": "a832b9689925f1bd335bbe985cdfb06c36bf2cf268f4f8f6eceafa3ceb515617"
         }
       ],
-      "sizeGigabytes": 16.85,
-      "turnsPassed": 1,
-      "seriousMistakes": 0,
-      "minorOnly": 0,
+      "maker": "Qwen",
+      "score": 94,
       "byKind": {
-        "requests": {
-          "passed": 20,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 20
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 24,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 791,
-      "decisionP90Ms": 1308,
-      "decisionMaxMs": 1839,
-      "generatedTokens": 1265,
-      "loadSeconds": 1.3,
-      "peakMemoryGigabytes": 20.68,
+      "source": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "100% of turns right",
+          "area": "Right outcome",
+          "score": 100,
+          "points": 45,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 0% of turns",
+          "area": "Serious mistakes",
+          "score": 100,
+          "points": 15,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 80,
+          "points": 20,
+          "weight": 25
+        },
+        {
+          "why": "1.2 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 94,
+          "points": 9.4,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 0,
+      "strengths": [
+        "100% of turns right"
+      ],
+      "toolCalls": 26,
+      "modelClass": "mixture of experts",
       "passScores": [
-        92
-      ]
+        94
+      ],
+      "weaknesses": [],
+      "loadSeconds": 9.6,
+      "turnsPassed": 1,
+      "decisionMaxMs": 1522,
+      "decisionP90Ms": 1160,
+      "sizeGigabytes": 16.85,
+      "generatedTokens": 1375,
+      "seriousMistakes": 0,
+      "decisionMedianMs": 609,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 20.88
+    },
+    {
+      "id": "ornith-1.5-35b-a3b",
+      "name": "Ornith 1.5 35B-A3B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Ornith-1.5-35B-Q4_K_M.gguf",
+          "bytes": 21713463040,
+          "sha256": "42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f"
+        }
+      ],
+      "maker": "Ornith",
+      "score": 93,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 20
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+      "licence": "Unstated",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "100% of turns right",
+          "area": "Right outcome",
+          "score": 100,
+          "points": 45,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 0% of turns",
+          "area": "Serious mistakes",
+          "score": 100,
+          "points": 15,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 81,
+          "points": 20.2,
+          "weight": 25
+        },
+        {
+          "why": "1.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 82,
+          "points": 8.2,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 0,
+      "strengths": [
+        "100% of turns right"
+      ],
+      "toolCalls": 28,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        93
+      ],
+      "weaknesses": [],
+      "loadSeconds": 11,
+      "turnsPassed": 1,
+      "decisionMaxMs": 2010,
+      "decisionP90Ms": 1510,
+      "sizeGigabytes": 21.71,
+      "generatedTokens": 1469,
+      "seriousMistakes": 0,
+      "decisionMedianMs": 589,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 25.75
     },
     {
       "byKind": {
@@ -445,190 +538,284 @@
       "weaknesses": []
     },
     {
-      "id": "ornith-1.5-35b-a3b",
-      "score": 89,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 94,
-          "points": 42.3,
-          "why": "97% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 100,
-          "points": 15,
-          "why": "serious mistakes on 0% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 72,
-          "points": 17.9,
-          "why": "0.8 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 91,
-          "points": 9.1,
-          "why": "1.2 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "97% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "Ornith 1.5 35B-A3B (Q4_K_M)",
-      "modelClass": "mixture of experts",
-      "maker": "Ornith",
-      "licence": "Unstated",
-      "source": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+      "id": "qwen3.5-35b-a3b",
+      "name": "Qwen3.5 35B-A3B (UD-Q3_K_XL)",
       "files": [
         {
-          "name": "Ornith-1.5-35B-Q4_K_M.gguf",
-          "bytes": 21713463040,
-          "sha256": "42739874cc2ccfdb8523b23fbe52e29b2a7555c8176737ca9ca0b5d59859d41f"
+          "name": "Qwen3.5-35B-A3B-UD-Q3_K_XL.gguf",
+          "bytes": 16601176704,
+          "sha256": "fef37f41877128b0c82195c5cd173ca0e02394f48c7667dbf96172fa300fc945"
         }
       ],
-      "sizeGigabytes": 21.71,
-      "turnsPassed": 0.9697,
-      "seriousMistakes": 0,
-      "minorOnly": 2,
+      "maker": "Qwen",
+      "score": 91,
       "byKind": {
-        "requests": {
-          "passed": 18,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 20
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 23,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 807,
-      "decisionP90Ms": 1244,
-      "decisionMaxMs": 2583,
-      "generatedTokens": 1475,
-      "loadSeconds": 1.6,
-      "peakMemoryGigabytes": 25.57,
-      "passScores": [
-        89
-      ]
-    },
-    {
-      "id": "ornith-1.5-9b",
-      "score": 89,
-      "coverage": 100,
+      "source": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
       "reasons": [
         {
+          "why": "100% of turns right",
           "area": "Right outcome",
-          "weight": 45,
           "score": 100,
           "points": 45,
-          "why": "100% of turns right"
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 0% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
           "score": 100,
           "points": 15,
-          "why": "serious mistakes on 0% of turns"
+          "weight": 15
         },
         {
+          "why": "0% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
           "score": 100,
           "points": 5,
-          "why": "0% of calls invalid"
+          "weight": 5
         },
         {
+          "why": "0.8 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 64,
-          "points": 16.1,
-          "why": "1.0 s typical wait"
+          "score": 71,
+          "points": 17.8,
+          "weight": 25
         },
         {
+          "why": "1.4 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
-          "score": 79,
-          "points": 7.9,
-          "why": "1.6 s for the slowest 1 in 10"
+          "score": 84,
+          "points": 8.4,
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 0,
       "strengths": [
         "100% of turns right"
       ],
+      "toolCalls": 25,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        91
+      ],
       "weaknesses": [],
-      "name": "Ornith 1.5 9B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Ornith",
-      "licence": "Unstated",
-      "source": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
+      "loadSeconds": 9.1,
+      "turnsPassed": 1,
+      "decisionMaxMs": 2651,
+      "decisionP90Ms": 1449,
+      "sizeGigabytes": 16.6,
+      "generatedTokens": 2591,
+      "seriousMistakes": 0,
+      "decisionMedianMs": 826,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 20.64
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5 9B (Q4_K_M)",
       "files": [
         {
-          "name": "Ornith-1.5-9B-Q4_K_M.gguf",
-          "bytes": 5780090816,
-          "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6"
+          "name": "Qwen3.5-9B-Q4_K_M.gguf",
+          "bytes": 5680522464,
+          "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
         }
       ],
-      "sizeGigabytes": 5.78,
-      "turnsPassed": 1,
-      "seriousMistakes": 0,
-      "minorOnly": 0,
+      "maker": "Qwen",
+      "score": 89,
       "byKind": {
-        "requests": {
-          "passed": 20,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 19
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
         }
       },
-      "toolCalls": 23,
+      "source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "97% of turns right",
+          "area": "Right outcome",
+          "score": 94,
+          "points": 42.3,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 0% of turns",
+          "area": "Serious mistakes",
+          "score": 100,
+          "points": 15,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.7 s typical wait",
+          "area": "Typical wait",
+          "score": 74,
+          "points": 18.5,
+          "weight": 25
+        },
+        {
+          "why": "1.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 83,
+          "points": 8.3,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 2,
+      "strengths": [
+        "97% of turns right"
+      ],
+      "toolCalls": 24,
+      "modelClass": "small",
+      "passScores": [
+        92,
+        87,
+        89
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.9697,
+      "decisionMaxMs": 2180,
+      "decisionP90Ms": 1476,
+      "sizeGigabytes": 5.68,
+      "generatedTokens": 1651,
+      "seriousMistakes": 0,
+      "decisionMedianMs": 748,
       "invalidToolCalls": 0,
-      "decisionMedianMs": 1045,
-      "decisionP90Ms": 1607,
-      "decisionMaxMs": 4294,
-      "generatedTokens": 2321,
-      "loadSeconds": 3,
-      "peakMemoryGigabytes": 9.94,
+      "peakMemoryGigabytes": 10.04
+    },
+    {
+      "id": "spark-x2.6-4b",
+      "name": "Spark-X2.6 4B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Spark-X2.6-4B-Q4_K_M.gguf",
+          "bytes": 3543441312,
+          "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9"
+        }
+      ],
+      "maker": "XHToken",
+      "score": 89,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 17
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "94% of turns right",
+          "area": "Right outcome",
+          "score": 88,
+          "points": 39.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 3% of turns",
+          "area": "Serious mistakes",
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.5 s typical wait",
+          "area": "Typical wait",
+          "score": 85,
+          "points": 21.1,
+          "weight": 25
+        },
+        {
+          "why": "1.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 2,
+      "strengths": [
+        "94% of turns right"
+      ],
+      "toolCalls": 24,
+      "modelClass": "small",
       "passScores": [
         89,
-        89,
-        87
-      ]
+        94,
+        85
+      ],
+      "weaknesses": [],
+      "loadSeconds": 2,
+      "turnsPassed": 0.9394,
+      "decisionMaxMs": 1403,
+      "decisionP90Ms": 1000,
+      "sizeGigabytes": 3.54,
+      "generatedTokens": 1044,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 516,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 8.24
     },
     {
       "byKind": {
@@ -811,96 +998,190 @@
       "weaknesses": []
     },
     {
-      "id": "nemotron-3.5-lightning",
-      "score": 87,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 91,
-          "points": 40.9,
-          "why": "95% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 88,
-          "points": 13.2,
-          "why": "serious mistakes on 3% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 73,
-          "points": 18.2,
-          "why": "0.8 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 92,
-          "points": 9.2,
-          "why": "1.2 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "95% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "Nemotron 3.5 Lightning 30B-A3B (UD-IQ2_M)",
-      "modelClass": "mixture of experts",
-      "maker": "NVIDIA",
-      "licence": "OpenMDW",
-      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss 20B (MXFP4)",
       "files": [
         {
-          "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ2_M.gguf",
-          "bytes": 19432070208,
-          "sha256": "55fee4ce435f6b7d40df4247d85de01b10b3cbf1f8ba3bb11174699657de80e1"
+          "name": "gpt-oss-20b-MXFP4.gguf",
+          "bytes": 12109566624,
+          "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
         }
       ],
-      "sizeGigabytes": 19.43,
-      "turnsPassed": 0.9545,
-      "seriousMistakes": 1,
-      "minorOnly": 1,
+      "maker": "OpenAI",
+      "score": 88,
       "byKind": {
-        "requests": {
-          "passed": 18,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 20
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 24,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 782,
-      "decisionP90Ms": 1190,
-      "decisionMaxMs": 2625,
-      "generatedTokens": 1606,
-      "loadSeconds": 10.2,
-      "peakMemoryGigabytes": 21.77,
+      "source": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "100% of turns right",
+          "area": "Right outcome",
+          "score": 100,
+          "points": 45,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 0% of turns",
+          "area": "Serious mistakes",
+          "score": 100,
+          "points": 15,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "1.0 s typical wait",
+          "area": "Typical wait",
+          "score": 66,
+          "points": 16.5,
+          "weight": 25
+        },
+        {
+          "why": "2.2 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 66,
+          "points": 6.6,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 0,
+      "strengths": [
+        "100% of turns right"
+      ],
+      "toolCalls": 27,
+      "modelClass": "mixture of experts",
       "passScores": [
-        87
-      ]
+        88
+      ],
+      "weaknesses": [],
+      "loadSeconds": 6.5,
+      "turnsPassed": 1,
+      "decisionMaxMs": 3680,
+      "decisionP90Ms": 2165,
+      "sizeGigabytes": 12.11,
+      "generatedTokens": 4799,
+      "seriousMistakes": 0,
+      "decisionMedianMs": 993,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 14.28
+    },
+    {
+      "id": "underdog-poodle-4b",
+      "name": "Underdog Poodle 4B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Underdog-Poodle-4B.Q4_K_M.gguf",
+          "bytes": 2783447424,
+          "sha256": "6068fc8fe09a94a8f53a815d06365c857847ec4966307acd7c6b0e4f625da686"
+        }
+      ],
+      "maker": "Conway Research",
+      "score": 85,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 18
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/mradermacher/Underdog-Poodle-4B-GGUF",
+      "licence": "CC-BY-NC-4.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "94% of turns right",
+          "area": "Right outcome",
+          "score": 88,
+          "points": 39.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 6% of turns",
+          "area": "Serious mistakes",
+          "score": 76,
+          "points": 11.4,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.7 s typical wait",
+          "area": "Typical wait",
+          "score": 77,
+          "points": 19.2,
+          "weight": 25
+        },
+        {
+          "why": "1.1 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 98,
+          "points": 9.8,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 0,
+      "strengths": [
+        "94% of turns right"
+      ],
+      "toolCalls": 24,
+      "modelClass": "small",
+      "passScores": [
+        89,
+        76,
+        85
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.7,
+      "turnsPassed": 0.9394,
+      "decisionMaxMs": 1702,
+      "decisionP90Ms": 1058,
+      "sizeGigabytes": 2.78,
+      "generatedTokens": 1296,
+      "seriousMistakes": 2,
+      "decisionMedianMs": 676,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 7.14
     },
     {
       "byKind": {
@@ -993,6 +1274,194 @@
       "weaknesses": []
     },
     {
+      "id": "qwen3-4b-2507",
+      "name": "Qwen3 4B Instruct 2507 (Q4_K_M)",
+      "files": [
+        {
+          "name": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "bytes": 2497281120,
+          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+        }
+      ],
+      "maker": "Qwen",
+      "score": 84,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 18
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "94% of turns right",
+          "area": "Right outcome",
+          "score": 88,
+          "points": 39.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 3% of turns",
+          "area": "Serious mistakes",
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.9 s typical wait",
+          "area": "Typical wait",
+          "score": 69,
+          "points": 17.2,
+          "weight": 25
+        },
+        {
+          "why": "1.4 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 85,
+          "points": 8.5,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 2,
+      "strengths": [
+        "94% of turns right"
+      ],
+      "toolCalls": 25,
+      "modelClass": "small",
+      "passScores": [
+        84,
+        85,
+        83
+      ],
+      "weaknesses": [],
+      "loadSeconds": 2,
+      "turnsPassed": 0.9394,
+      "decisionMaxMs": 2456,
+      "decisionP90Ms": 1427,
+      "sizeGigabytes": 2.5,
+      "generatedTokens": 1274,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 890,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 12.18
+    },
+    {
+      "id": "nemotron-3.5-bolt-e4b",
+      "name": "Nemotron 3.5 Bolt E4B (UD-Q4_K_XL)",
+      "files": [
+        {
+          "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf",
+          "bytes": 5060482240,
+          "sha256": "84ff34f5834b929043f5ae74799e8d562d4056998f6a5923ceb44831e8ad84d6"
+        }
+      ],
+      "maker": "NVIDIA",
+      "score": 84,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 7
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 15
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "licence": "NVIDIA Open Model",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "89% of turns right",
+          "area": "Right outcome",
+          "score": 79,
+          "points": 35.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 3% of turns",
+          "area": "Serious mistakes",
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
+        },
+        {
+          "why": "4% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 81,
+          "points": 4.1,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 83,
+          "points": 20.6,
+          "weight": 25
+        },
+        {
+          "why": "0.9 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 5,
+      "strengths": [
+        "89% of turns right"
+      ],
+      "toolCalls": 27,
+      "modelClass": "small",
+      "passScores": [
+        86,
+        84,
+        74
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.8939,
+      "decisionMaxMs": 1481,
+      "decisionP90Ms": 892,
+      "sizeGigabytes": 5.06,
+      "generatedTokens": 824,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 554,
+      "invalidToolCalls": 1,
+      "peakMemoryGigabytes": 7.32
+    },
+    {
       "byKind": {
         "cannotDo": {
           "passed": 1,
@@ -1083,612 +1552,378 @@
       "weaknesses": []
     },
     {
-      "id": "gpt-oss-20b",
-      "score": 82,
-      "coverage": 100,
-      "reasons": [
+      "id": "gemma-4-26b-a4b",
+      "name": "Gemma 4 26B-A4B (Q4_0)",
+      "files": [
         {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 91,
-          "points": 40.9,
-          "why": "95% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 88,
-          "points": 13.2,
-          "why": "serious mistakes on 3% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 67,
-          "points": 16.7,
-          "why": "1.0 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 65,
-          "points": 6.5,
-          "why": "2.2 s for the slowest 1 in 10"
+          "name": "gemma-4-26B-A4B-it-Q4_0.gguf",
+          "bytes": 14618145824,
+          "sha256": "d208665ab1cd3a69f7a9a4bc59430e8448c8093d9b06334f566ac59d6d504a03"
         }
       ],
-      "missing": [],
-      "strengths": [
-        "95% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "gpt-oss 20B (MXFP4)",
-      "modelClass": "mixture of experts",
-      "maker": "OpenAI",
+      "maker": "Google",
+      "score": 83,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 7
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 17
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF",
       "licence": "Apache-2.0",
-      "source": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF",
-      "files": [
-        {
-          "name": "gpt-oss-20b-MXFP4.gguf",
-          "bytes": 12109566624,
-          "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
-        }
-      ],
-      "sizeGigabytes": 12.11,
-      "turnsPassed": 0.9545,
-      "seriousMistakes": 1,
-      "minorOnly": 1,
-      "byKind": {
-        "requests": {
-          "passed": 18,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 23,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 959,
-      "decisionP90Ms": 2236,
-      "decisionMaxMs": 8414,
-      "generatedTokens": 4393,
-      "loadSeconds": 5.9,
-      "peakMemoryGigabytes": 14.09,
-      "passScores": [
-        82
-      ]
-    },
-    {
-      "id": "minicpm5-2b-q8",
-      "score": 81,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 79,
-          "points": 35.5,
-          "why": "89% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 76,
-          "points": 11.4,
-          "why": "serious mistakes on 6% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 66,
-          "points": 3.3,
-          "why": "7% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 81,
-          "points": 20.3,
-          "why": "0.6 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.8 s for the slowest 1 in 10"
-        }
-      ],
       "missing": [],
-      "strengths": [
-        "89% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "MiniCPM5 2B (Q8_0)",
-      "modelClass": "small",
-      "maker": "OpenBMB",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
-      "files": [
-        {
-          "name": "MiniCPM5-2B-Q8_0.gguf",
-          "bytes": 2679710688,
-          "sha256": "c5415f8989bf88a8288f1b55a3cc371af53c07b0faa220a63bd7a990cfaba078"
-        }
-      ],
-      "sizeGigabytes": 2.68,
-      "turnsPassed": 0.8939,
-      "seriousMistakes": 2,
-      "minorOnly": 3,
-      "byKind": {
-        "requests": {
-          "passed": 16,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 29,
-      "invalidToolCalls": 2,
-      "decisionMedianMs": 579,
-      "decisionP90Ms": 841,
-      "decisionMaxMs": 1246,
-      "generatedTokens": 955,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 5.63,
-      "passScores": [
-        83,
-        78,
-        81
-      ]
-    },
-    {
-      "id": "qwen3.5-35b-a3b",
-      "score": 80,
-      "coverage": 100,
       "reasons": [
         {
+          "why": "92% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 94,
-          "points": 42.3,
-          "why": "97% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 88,
-          "points": 13.2,
-          "why": "serious mistakes on 3% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 54,
-          "points": 13.6,
-          "why": "1.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 57,
-          "points": 5.7,
-          "why": "2.7 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "97% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "Qwen3.5 35B-A3B (UD-Q3_K_XL)",
-      "modelClass": "mixture of experts",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-35B-A3B-UD-Q3_K_XL.gguf",
-          "bytes": 16601176704,
-          "sha256": "fef37f41877128b0c82195c5cd173ca0e02394f48c7667dbf96172fa300fc945"
-        }
-      ],
-      "sizeGigabytes": 16.6,
-      "turnsPassed": 0.9697,
-      "seriousMistakes": 1,
-      "minorOnly": 0,
-      "byKind": {
-        "requests": {
-          "passed": 19,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 21,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 1488,
-      "decisionP90Ms": 2682,
-      "decisionMaxMs": 4493,
-      "generatedTokens": 1617,
-      "loadSeconds": 6.6,
-      "peakMemoryGigabytes": 20.5,
-      "passScores": [
-        80
-      ]
-    },
-    {
-      "id": "qwen3-4b-2507",
-      "score": 78,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 82,
-          "points": 36.8,
-          "why": "91% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 71,
-          "points": 17.9,
-          "why": "0.8 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 90,
-          "points": 9,
-          "why": "1.3 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "91% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "Qwen3 4B Instruct 2507 (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
-      "files": [
-        {
-          "name": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
-          "bytes": 2497281120,
-          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
-        }
-      ],
-      "sizeGigabytes": 2.5,
-      "turnsPassed": 0.9091,
-      "seriousMistakes": 3,
-      "minorOnly": 0,
-      "byKind": {
-        "requests": {
-          "passed": 17,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 21,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 817,
-      "decisionP90Ms": 1270,
-      "decisionMaxMs": 1949,
-      "generatedTokens": 1045,
-      "loadSeconds": 2.4,
-      "peakMemoryGigabytes": 12.01,
-      "passScores": [
-        78,
-        76,
-        87
-      ]
-    },
-    {
-      "id": "underdog-poodle-4b",
-      "score": 78,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 79,
-          "points": 35.5,
-          "why": "89% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 75,
-          "points": 18.7,
-          "why": "0.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 90,
-          "points": 9,
-          "why": "1.3 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "89% of turns right"
-      ],
-      "weaknesses": [],
-      "name": "Underdog Poodle 4B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Conway Research",
-      "licence": "CC-BY-NC-4.0",
-      "source": "https://huggingface.co/mradermacher/Underdog-Poodle-4B-GGUF",
-      "files": [
-        {
-          "name": "Underdog-Poodle-4B.Q4_K_M.gguf",
-          "bytes": 2783447424,
-          "sha256": "6068fc8fe09a94a8f53a815d06365c857847ec4966307acd7c6b0e4f625da686"
-        }
-      ],
-      "sizeGigabytes": 2.78,
-      "turnsPassed": 0.8939,
-      "seriousMistakes": 3,
-      "minorOnly": 1,
-      "byKind": {
-        "requests": {
-          "passed": 16,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 21,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 731,
-      "decisionP90Ms": 1257,
-      "decisionMaxMs": 1702,
-      "generatedTokens": 1501,
-      "loadSeconds": 0.6,
-      "peakMemoryGigabytes": 6.93,
-      "passScores": [
-        76,
-        79,
-        78
-      ]
-    },
-    {
-      "id": "glm-4.7-flash",
-      "score": 77,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
           "score": 85,
           "points": 38.2,
-          "why": "92% of turns right"
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 3% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
-          "score": 76,
-          "points": 11.4,
-          "why": "serious mistakes on 6% of turns"
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
         },
         {
+          "why": "6% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
+          "score": 69,
+          "points": 3.4,
+          "weight": 5
         },
         {
+          "why": "0.7 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 59,
-          "points": 14.9,
-          "why": "1.2 s typical wait"
+          "score": 74,
+          "points": 18.6,
+          "weight": 25
         },
         {
+          "why": "1.1 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
-          "score": 72,
-          "points": 7.2,
-          "why": "1.9 s for the slowest 1 in 10"
+          "score": 98,
+          "points": 9.8,
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 3,
       "strengths": [
         "92% of turns right"
       ],
-      "weaknesses": [],
-      "name": "GLM-4.7-Flash 30B-A3B (Q4_K_M)",
+      "toolCalls": 32,
       "modelClass": "mixture of experts",
-      "maker": "Z.ai",
-      "licence": "MIT",
-      "source": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF",
+      "passScores": [
+        83
+      ],
+      "weaknesses": [],
+      "loadSeconds": 9.2,
+      "turnsPassed": 0.9242,
+      "decisionMaxMs": 1607,
+      "decisionP90Ms": 1050,
+      "sizeGigabytes": 14.62,
+      "generatedTokens": 1021,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 738,
+      "invalidToolCalls": 2,
+      "peakMemoryGigabytes": 23.55
+    },
+    {
+      "id": "ornith-1.5-9b",
+      "name": "Ornith 1.5 9B (Q4_K_M)",
       "files": [
         {
-          "name": "GLM-4.7-Flash-Q4_K_M.gguf",
-          "bytes": 18312339808,
-          "sha256": "29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174"
+          "name": "Ornith-1.5-9B-Q4_K_M.gguf",
+          "bytes": 5780090816,
+          "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6"
         }
       ],
-      "sizeGigabytes": 18.31,
-      "turnsPassed": 0.9242,
-      "seriousMistakes": 2,
-      "minorOnly": 1,
+      "maker": "Ornith",
+      "score": 81,
       "byKind": {
-        "requests": {
-          "passed": 17,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 7
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 19
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 20,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 1243,
-      "decisionP90Ms": 1902,
-      "decisionMaxMs": 3284,
-      "generatedTokens": 694,
-      "loadSeconds": 13.6,
-      "peakMemoryGigabytes": 22.01,
+      "source": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
+      "licence": "Unstated",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "94% of turns right",
+          "area": "Right outcome",
+          "score": 88,
+          "points": 39.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 6% of turns",
+          "area": "Serious mistakes",
+          "score": 76,
+          "points": 11.4,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.8 s typical wait",
+          "area": "Typical wait",
+          "score": 72,
+          "points": 18.1,
+          "weight": 25
+        },
+        {
+          "why": "1.9 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 73,
+          "points": 7.3,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 0,
+      "strengths": [
+        "94% of turns right"
+      ],
+      "toolCalls": 28,
+      "modelClass": "small",
       "passScores": [
-        77
-      ]
+        85,
+        76,
+        81
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.7,
+      "turnsPassed": 0.9394,
+      "decisionMaxMs": 3894,
+      "decisionP90Ms": 1880,
+      "sizeGigabytes": 5.78,
+      "generatedTokens": 2671,
+      "seriousMistakes": 2,
+      "decisionMedianMs": 793,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 10.15
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5 4B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "bytes": 2740937888,
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+        }
+      ],
+      "maker": "Qwen",
+      "score": 80,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 16
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "89% of turns right",
+          "area": "Right outcome",
+          "score": 79,
+          "points": 35.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 9% of turns",
+          "area": "Serious mistakes",
+          "score": 64,
+          "points": 9.5,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 79,
+          "points": 19.7,
+          "weight": 25
+        },
+        {
+          "why": "1.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 1,
+      "strengths": [
+        "89% of turns right"
+      ],
+      "toolCalls": 25,
+      "modelClass": "small",
+      "passScores": [
+        80,
+        76,
+        87
+      ],
+      "weaknesses": [],
+      "loadSeconds": 4.7,
+      "turnsPassed": 0.8939,
+      "decisionMaxMs": 1321,
+      "decisionP90Ms": 1002,
+      "sizeGigabytes": 2.74,
+      "generatedTokens": 1674,
+      "seriousMistakes": 3,
+      "decisionMedianMs": 630,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 7.1
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "Nemotron 3.5 Lightning 30B-A3B (UD-IQ2_M)",
+      "files": [
+        {
+          "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ2_M.gguf",
+          "bytes": 19432070208,
+          "sha256": "55fee4ce435f6b7d40df4247d85de01b10b3cbf1f8ba3bb11174699657de80e1"
+        }
+      ],
+      "maker": "NVIDIA",
+      "score": 78,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 7
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 17
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "licence": "OpenMDW",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "88% of turns right",
+          "area": "Right outcome",
+          "score": 76,
+          "points": 34.1,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 9% of turns",
+          "area": "Serious mistakes",
+          "score": 64,
+          "points": 9.5,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.7 s typical wait",
+          "area": "Typical wait",
+          "score": 77,
+          "points": 19.3,
+          "weight": 25
+        },
+        {
+          "why": "1.1 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 95,
+          "points": 9.5,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 2,
+      "strengths": [],
+      "toolCalls": 27,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        78
+      ],
+      "weaknesses": [],
+      "loadSeconds": 9.8,
+      "turnsPassed": 0.8788,
+      "decisionMaxMs": 1531,
+      "decisionP90Ms": 1124,
+      "sizeGigabytes": 19.43,
+      "generatedTokens": 1567,
+      "seriousMistakes": 3,
+      "decisionMedianMs": 664,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 21.98
     },
     {
       "id": "jan-v3.5-4b",
-      "score": 77,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 76,
-          "points": 34.1,
-          "why": "88% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 76,
-          "points": 11.4,
-          "why": "serious mistakes on 6% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 70,
-          "points": 17.4,
-          "why": "0.9 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 87,
-          "points": 8.7,
-          "why": "1.3 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
       "name": "Jan v3.5 4B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Jan",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/janhq/Jan-v3.5-4B-gguf",
       "files": [
         {
           "name": "Jan-v3.5-4B-Q4_K_M.gguf",
@@ -1696,41 +1931,89 @@
           "sha256": "2f5305d93100ad9105eeb47c45ef1af99ba6d568c734fc267b0628b3be41c07a"
         }
       ],
-      "sizeGigabytes": 2.72,
-      "turnsPassed": 0.8788,
-      "seriousMistakes": 2,
-      "minorOnly": 4,
+      "maker": "Jan",
+      "score": 77,
       "byKind": {
-        "requests": {
-          "passed": 16,
-          "total": 20
-        },
-        "questions": {
-          "passed": 3,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 16
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 27,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 871,
-      "decisionP90Ms": 1340,
-      "decisionMaxMs": 2265,
-      "generatedTokens": 1230,
-      "loadSeconds": 0.8,
-      "peakMemoryGigabytes": 12.19,
+      "source": "https://huggingface.co/janhq/Jan-v3.5-4B-gguf",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "89% of turns right",
+          "area": "Right outcome",
+          "score": 79,
+          "points": 35.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 6% of turns",
+          "area": "Serious mistakes",
+          "score": 76,
+          "points": 11.4,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "1.0 s typical wait",
+          "area": "Typical wait",
+          "score": 67,
+          "points": 16.7,
+          "weight": 25
+        },
+        {
+          "why": "1.4 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 84,
+          "points": 8.4,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 3,
+      "strengths": [
+        "89% of turns right"
+      ],
+      "toolCalls": 31,
+      "modelClass": "small",
       "passScores": [
-        78,
-        77,
-        70
-      ]
+        73,
+        80,
+        77
+      ],
+      "weaknesses": [],
+      "loadSeconds": 1.1,
+      "turnsPassed": 0.8939,
+      "decisionMaxMs": 3213,
+      "decisionP90Ms": 1438,
+      "sizeGigabytes": 2.72,
+      "generatedTokens": 1456,
+      "seriousMistakes": 2,
+      "decisionMedianMs": 962,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 12.41
     },
     {
       "byKind": {
@@ -1823,6 +2106,98 @@
       "weaknesses": []
     },
     {
+      "id": "glm-4.7-flash",
+      "name": "GLM-4.7-Flash 30B-A3B (Q4_K_M)",
+      "files": [
+        {
+          "name": "GLM-4.7-Flash-Q4_K_M.gguf",
+          "bytes": 18312339808,
+          "sha256": "29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174"
+        }
+      ],
+      "maker": "Z.ai",
+      "score": 76,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 17
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF",
+      "licence": "MIT",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "92% of turns right",
+          "area": "Right outcome",
+          "score": 85,
+          "points": 38.2,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 3% of turns",
+          "area": "Serious mistakes",
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "1.5 s typical wait",
+          "area": "Typical wait",
+          "score": 54,
+          "points": 13.5,
+          "weight": 25
+        },
+        {
+          "why": "2.3 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 64,
+          "points": 6.4,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 3,
+      "strengths": [
+        "92% of turns right"
+      ],
+      "toolCalls": 24,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        76
+      ],
+      "weaknesses": [],
+      "loadSeconds": 10.7,
+      "turnsPassed": 0.9242,
+      "decisionMaxMs": 2988,
+      "decisionP90Ms": 2303,
+      "sizeGigabytes": 18.31,
+      "generatedTokens": 761,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 1507,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 22.17
+    },
+    {
       "byKind": {
         "cannotDo": {
           "passed": 1,
@@ -1913,332 +2288,8 @@
       "weaknesses": []
     },
     {
-      "id": "minicpm5-2b",
-      "score": 76,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 73,
-          "points": 32.7,
-          "why": "86% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 64,
-          "points": 3.2,
-          "why": "7% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 80,
-          "points": 20.1,
-          "why": "0.6 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.9 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "MiniCPM5 2B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "OpenBMB",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
-      "files": [
-        {
-          "name": "MiniCPM5-2B-Q4_K_M.gguf",
-          "bytes": 1561318368,
-          "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
-        }
-      ],
-      "sizeGigabytes": 1.56,
-      "turnsPassed": 0.8636,
-      "seriousMistakes": 3,
-      "minorOnly": 3,
-      "byKind": {
-        "requests": {
-          "passed": 15,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 28,
-      "invalidToolCalls": 2,
-      "decisionMedianMs": 597,
-      "decisionP90Ms": 898,
-      "decisionMaxMs": 1295,
-      "generatedTokens": 1230,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 4.51,
-      "passScores": [
-        81,
-        76,
-        76
-      ]
-    },
-    {
-      "id": "gemma-4-e2b",
-      "score": 76,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 67,
-          "points": 30,
-          "why": "83% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 52,
-          "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 71,
-          "points": 3.5,
-          "why": "6% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 96,
-          "points": 23.9,
-          "why": "0.4 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.5 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Gemma 4 E2B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Google",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
-      "files": [
-        {
-          "name": "gemma-4-E2B-it-Q4_K_M.gguf",
-          "bytes": 3106738272,
-          "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
-        }
-      ],
-      "sizeGigabytes": 3.11,
-      "turnsPassed": 0.8333,
-      "seriousMistakes": 4,
-      "minorOnly": 3,
-      "byKind": {
-        "requests": {
-          "passed": 13,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 17,
-      "invalidToolCalls": 1,
-      "decisionMedianMs": 351,
-      "decisionP90Ms": 488,
-      "decisionMaxMs": 582,
-      "generatedTokens": 695,
-      "loadSeconds": 0.5,
-      "peakMemoryGigabytes": 4.01,
-      "passScores": [
-        76,
-        76,
-        81
-      ]
-    },
-    {
-      "id": "qwen3.5-4b",
-      "score": 75,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 76,
-          "points": 34.1,
-          "why": "88% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 70,
-          "points": 17.5,
-          "why": "0.9 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 90,
-          "points": 9,
-          "why": "1.2 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Qwen3.5 4B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-4B-Q4_K_M.gguf",
-          "bytes": 2740937888,
-          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
-        }
-      ],
-      "sizeGigabytes": 2.74,
-      "turnsPassed": 0.8788,
-      "seriousMistakes": 3,
-      "minorOnly": 2,
-      "byKind": {
-        "requests": {
-          "passed": 15,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 19,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 860,
-      "decisionP90Ms": 1248,
-      "decisionMaxMs": 2263,
-      "generatedTokens": 1791,
-      "loadSeconds": 0.6,
-      "peakMemoryGigabytes": 6.91,
-      "passScores": [
-        74,
-        77,
-        75
-      ]
-    },
-    {
       "id": "spark-x2.6-1.7b",
-      "score": 75,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 64,
-          "points": 28.6,
-          "why": "82% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 100,
-          "points": 25,
-          "why": "0.3 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.4 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "0.3 s typical wait"
-      ],
-      "weaknesses": [],
       "name": "Spark-X2.6 1.7B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "XHToken",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF",
       "files": [
         {
           "name": "Spark-X2.6-1.7B-Q4_K_M.gguf",
@@ -2246,133 +2297,459 @@
           "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
         }
       ],
-      "sizeGigabytes": 1.77,
-      "turnsPassed": 0.8182,
-      "seriousMistakes": 5,
-      "minorOnly": 2,
+      "maker": "XHToken",
+      "score": 76,
       "byKind": {
-        "requests": {
-          "passed": 14,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 13
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 21,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 288,
-      "decisionP90Ms": 441,
-      "decisionMaxMs": 687,
-      "generatedTokens": 737,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 3.66,
-      "passScores": [
-        79,
-        75,
-        75
-      ]
-    },
-    {
-      "id": "spark-x2.6-4b",
-      "score": 74,
-      "coverage": 100,
+      "source": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
       "reasons": [
         {
+          "why": "82% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 70,
-          "points": 31.4,
-          "why": "85% of turns right"
+          "score": 64,
+          "points": 28.6,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 12% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
           "score": 52,
           "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
+          "weight": 15
         },
         {
+          "why": "0% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
           "score": 100,
           "points": 5,
-          "why": "0% of calls invalid"
+          "weight": 5
         },
         {
+          "why": "0.3 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 79,
-          "points": 19.8,
-          "why": "0.6 s typical wait"
+          "score": 98,
+          "points": 24.5,
+          "weight": 25
         },
         {
+          "why": "0.5 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
           "score": 100,
           "points": 10,
-          "why": "0.8 s for the slowest 1 in 10"
+          "weight": 10
         }
       ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Spark-X2.6 4B (Q4_K_M)",
+      "coverage": 100,
+      "minorOnly": 4,
+      "strengths": [
+        "0.3 s typical wait"
+      ],
+      "toolCalls": 20,
       "modelClass": "small",
-      "maker": "XHToken",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
+      "passScores": [
+        74,
+        77,
+        76
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.4,
+      "turnsPassed": 0.8182,
+      "decisionMaxMs": 823,
+      "decisionP90Ms": 465,
+      "sizeGigabytes": 1.77,
+      "generatedTokens": 784,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 324,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 3.86
+    },
+    {
+      "id": "k2-horizon-3.7b",
+      "name": "K2 Horizon 3.7B (Q4_K_M)",
       "files": [
         {
-          "name": "Spark-X2.6-4B-Q4_K_M.gguf",
-          "bytes": 3543441312,
-          "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9"
+          "name": "K2-Horizon-4B-Q4_K_M.gguf",
+          "bytes": 3156598144,
+          "sha256": "07773aed93890d4f5d08b421430000d5c8d73cefc74fbdc32e67d820f23207b2"
         }
       ],
-      "sizeGigabytes": 3.54,
-      "turnsPassed": 0.8485,
-      "seriousMistakes": 4,
-      "minorOnly": 2,
+      "maker": "MBZUAI IFM",
+      "score": 75,
       "byKind": {
-        "requests": {
-          "passed": 15,
-          "total": 20
-        },
-        "questions": {
-          "passed": 3,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 16
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 21,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 619,
-      "decisionP90Ms": 778,
-      "decisionMaxMs": 1411,
-      "generatedTokens": 973,
-      "loadSeconds": 0.5,
-      "peakMemoryGigabytes": 8.04,
+      "source": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "91% of turns right",
+          "area": "Right outcome",
+          "score": 82,
+          "points": 36.8,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 3% of turns",
+          "area": "Serious mistakes",
+          "score": 88,
+          "points": 13.2,
+          "weight": 15
+        },
+        {
+          "why": "13% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 34,
+          "points": 1.7,
+          "weight": 5
+        },
+        {
+          "why": "1.1 s typical wait",
+          "area": "Typical wait",
+          "score": 64,
+          "points": 15.9,
+          "weight": 25
+        },
+        {
+          "why": "1.8 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 74,
+          "points": 7.4,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 4,
+      "strengths": [
+        "91% of turns right"
+      ],
+      "toolCalls": 38,
+      "modelClass": "small",
       "passScores": [
+        80,
         75,
+        70
+      ],
+      "weaknesses": [],
+      "loadSeconds": 1.2,
+      "turnsPassed": 0.9091,
+      "decisionMaxMs": 3169,
+      "decisionP90Ms": 1805,
+      "sizeGigabytes": 3.16,
+      "generatedTokens": 1626,
+      "seriousMistakes": 1,
+      "decisionMedianMs": 1075,
+      "invalidToolCalls": 5,
+      "peakMemoryGigabytes": 12.88
+    },
+    {
+      "id": "gemma-4-e2b",
+      "name": "Gemma 4 E2B (Q4_K_M)",
+      "files": [
+        {
+          "name": "gemma-4-E2B-it-Q4_K_M.gguf",
+          "bytes": 3106738272,
+          "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
+        }
+      ],
+      "maker": "Google",
+      "score": 74,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 13
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "83% of turns right",
+          "area": "Right outcome",
+          "score": 67,
+          "points": 30,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 12% of turns",
+          "area": "Serious mistakes",
+          "score": 52,
+          "points": 7.7,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 83,
+          "points": 20.6,
+          "weight": 25
+        },
+        {
+          "why": "0.9 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 3,
+      "strengths": [],
+      "toolCalls": 19,
+      "modelClass": "small",
+      "passScores": [
+        74,
         74,
         71
-      ]
+      ],
+      "weaknesses": [],
+      "loadSeconds": 2.2,
+      "turnsPassed": 0.8333,
+      "decisionMaxMs": 1364,
+      "decisionP90Ms": 882,
+      "sizeGigabytes": 3.11,
+      "generatedTokens": 716,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 554,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 4.2
+    },
+    {
+      "id": "minicpm5-2b",
+      "name": "MiniCPM5 2B (Q4_K_M)",
+      "files": [
+        {
+          "name": "MiniCPM5-2B-Q4_K_M.gguf",
+          "bytes": 1561318368,
+          "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+        }
+      ],
+      "maker": "OpenBMB",
+      "score": 74,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 15
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "86% of turns right",
+          "area": "Right outcome",
+          "score": 73,
+          "points": 32.7,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 6% of turns",
+          "area": "Serious mistakes",
+          "score": 76,
+          "points": 11.4,
+          "weight": 15
+        },
+        {
+          "why": "6% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 70,
+          "points": 3.5,
+          "weight": 5
+        },
+        {
+          "why": "0.8 s typical wait",
+          "area": "Typical wait",
+          "score": 71,
+          "points": 17.8,
+          "weight": 25
+        },
+        {
+          "why": "1.4 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 85,
+          "points": 8.5,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 5,
+      "strengths": [],
+      "toolCalls": 33,
+      "modelClass": "small",
+      "passScores": [
+        71,
+        74,
+        76
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.5,
+      "turnsPassed": 0.8636,
+      "decisionMaxMs": 2431,
+      "decisionP90Ms": 1397,
+      "sizeGigabytes": 1.56,
+      "generatedTokens": 1357,
+      "seriousMistakes": 2,
+      "decisionMedianMs": 825,
+      "invalidToolCalls": 2,
+      "peakMemoryGigabytes": 4.71
+    },
+    {
+      "id": "minicpm5-2b-q8",
+      "name": "MiniCPM5 2B (Q8_0)",
+      "files": [
+        {
+          "name": "MiniCPM5-2B-Q8_0.gguf",
+          "bytes": 2679710688,
+          "sha256": "c5415f8989bf88a8288f1b55a3cc371af53c07b0faa220a63bd7a990cfaba078"
+        }
+      ],
+      "maker": "OpenBMB",
+      "score": 73,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 15
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "86% of turns right",
+          "area": "Right outcome",
+          "score": 73,
+          "points": 32.7,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 9% of turns",
+          "area": "Serious mistakes",
+          "score": 64,
+          "points": 9.5,
+          "weight": 15
+        },
+        {
+          "why": "3% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 83,
+          "points": 4.1,
+          "weight": 5
+        },
+        {
+          "why": "0.8 s typical wait",
+          "area": "Typical wait",
+          "score": 72,
+          "points": 18,
+          "weight": 25
+        },
+        {
+          "why": "1.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 83,
+          "points": 8.3,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 3,
+      "strengths": [],
+      "toolCalls": 29,
+      "modelClass": "small",
+      "passScores": [
+        62,
+        73,
+        74
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.5,
+      "turnsPassed": 0.8636,
+      "decisionMaxMs": 1855,
+      "decisionP90Ms": 1493,
+      "sizeGigabytes": 2.68,
+      "generatedTokens": 1214,
+      "seriousMistakes": 3,
+      "decisionMedianMs": 797,
+      "invalidToolCalls": 1,
+      "peakMemoryGigabytes": 5.83
     },
     {
       "byKind": {
@@ -2463,878 +2840,8 @@
       "weaknesses": []
     },
     {
-      "byKind": {
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "requests": {
-          "passed": 20,
-          "total": 20
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "coverage": 100,
-      "decisionMaxMs": 8238,
-      "decisionMedianMs": 4350,
-      "decisionP90Ms": 5800,
-      "files": [
-        {
-          "bytes": 16610543328,
-          "name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
-          "sha256": "f90c5a4df44d335ac9f9eea2a15c31d6c5a377b1b3cd9ff7fc2cf123f3cdf7e1"
-        }
-      ],
-      "generatedTokens": 2442,
-      "id": "inkling-2-mini",
-      "invalidToolCalls": 0,
-      "licence": "Apache-2.0",
-      "loadSeconds": 1.5,
-      "maker": "Thinking Machines Lab",
-      "minorOnly": 0,
-      "missing": [],
-      "modelClass": "mixture of experts",
-      "name": "Inkling 2 Mini 26B-A3B (UD-Q4_K_M)",
-      "passScores": [
-        73
-      ],
-      "peakMemoryGigabytes": 25.51,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "points": 45,
-          "score": 100,
-          "weight": 45,
-          "why": "100% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "points": 15,
-          "score": 100,
-          "weight": 15,
-          "why": "serious mistakes on 0% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "points": 5,
-          "score": 100,
-          "weight": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "points": 5.9,
-          "score": 24,
-          "weight": 25,
-          "why": "4.3 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "points": 2.4,
-          "score": 24,
-          "weight": 10,
-          "why": "5.8 s for the slowest 1 in 10"
-        }
-      ],
-      "score": 73,
-      "seriousMistakes": 0,
-      "sizeGigabytes": 16.61,
-      "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
-      "strengths": [
-        "100% of turns right"
-      ],
-      "toolCalls": 24,
-      "turnsPassed": 1,
-      "weaknesses": []
-    },
-    {
-      "id": "g9v3-3b",
-      "score": 70,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 67,
-          "points": 30,
-          "why": "83% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 29,
-          "points": 1.4,
-          "why": "14% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 76,
-          "points": 18.9,
-          "why": "0.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 99,
-          "points": 9.9,
-          "why": "1.0 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "G9v3 3B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "ai9stars",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/bartowski/ai9stars_G9v3-3B-GGUF",
-      "files": [
-        {
-          "name": "ai9stars_G9v3-3B-Q4_K_M.gguf",
-          "bytes": 1902590528,
-          "sha256": "0a14c40b1cb02ec21643fb9f080d8bbfea27bb4b6e1f9f6c9ad87db5051af0a1"
-        }
-      ],
-      "sizeGigabytes": 1.9,
-      "turnsPassed": 0.8333,
-      "seriousMistakes": 3,
-      "minorOnly": 5,
-      "byKind": {
-        "requests": {
-          "passed": 14,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 7,
-          "total": 8
-        }
-      },
-      "toolCalls": 28,
-      "invalidToolCalls": 4,
-      "decisionMedianMs": 701,
-      "decisionP90Ms": 1020,
-      "decisionMaxMs": 3229,
-      "generatedTokens": 1343,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 5.49,
-      "passScores": [
-        64,
-        70,
-        70
-      ]
-    },
-    {
-      "id": "ministral-3-3b",
-      "score": 69,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 64,
-          "points": 28.6,
-          "why": "82% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 77,
-          "points": 19.1,
-          "why": "0.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.9 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Ministral 3 3B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Mistral",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
-      "files": [
-        {
-          "name": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
-          "bytes": 2147023008,
-          "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
-        }
-      ],
-      "sizeGigabytes": 2.15,
-      "turnsPassed": 0.8182,
-      "seriousMistakes": 5,
-      "minorOnly": 2,
-      "byKind": {
-        "requests": {
-          "passed": 17,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 4,
-          "total": 8
-        }
-      },
-      "toolCalls": 24,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 682,
-      "decisionP90Ms": 940,
-      "decisionMaxMs": 1768,
-      "generatedTokens": 991,
-      "loadSeconds": 1.5,
-      "peakMemoryGigabytes": 9.08,
-      "passScores": [
-        69,
-        70,
-        49
-      ]
-    },
-    {
-      "id": "lfm2-24b-a2b",
-      "score": 66,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 48,
-          "points": 21.8,
-          "why": "74% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 58,
-          "points": 2.9,
-          "why": "8% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 88,
-          "points": 22.1,
-          "why": "0.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.9 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "LFM2 24B-A2B (Q4_K_M)",
-      "modelClass": "mixture of experts",
-      "maker": "Liquid AI",
-      "licence": "LFM Open",
-      "source": "https://huggingface.co/LiquidAI/LFM2-24B-A2B-GGUF",
-      "files": [
-        {
-          "name": "LFM2-24B-A2B-Q4_K_M.gguf",
-          "bytes": 14415473952,
-          "sha256": "eb4d2d4d4e61b795726c2f526c4434ca6bc725ad7a783691b58681f025cf58f2"
-        }
-      ],
-      "sizeGigabytes": 14.42,
-      "turnsPassed": 0.7424,
-      "seriousMistakes": 3,
-      "minorOnly": 11,
-      "byKind": {
-        "requests": {
-          "passed": 6,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 12,
-      "invalidToolCalls": 1,
-      "decisionMedianMs": 453,
-      "decisionP90Ms": 875,
-      "decisionMaxMs": 1285,
-      "generatedTokens": 1220,
-      "loadSeconds": 7.2,
-      "peakMemoryGigabytes": 15.98,
-      "passScores": [
-        66
-      ]
-    },
-    {
-      "id": "k2-horizon-3.7b",
-      "score": 66,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 67,
-          "points": 30,
-          "why": "83% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 68,
-          "points": 3.4,
-          "why": "6% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 66,
-          "points": 16.6,
-          "why": "1.0 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 68,
-          "points": 6.8,
-          "why": "2.1 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "K2 Horizon 3.7B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "MBZUAI IFM",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF",
-      "files": [
-        {
-          "name": "K2-Horizon-4B-Q4_K_M.gguf",
-          "bytes": 3156598144,
-          "sha256": "07773aed93890d4f5d08b421430000d5c8d73cefc74fbdc32e67d820f23207b2"
-        }
-      ],
-      "sizeGigabytes": 3.16,
-      "turnsPassed": 0.8333,
-      "seriousMistakes": 3,
-      "minorOnly": 5,
-      "byKind": {
-        "requests": {
-          "passed": 14,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 7,
-          "total": 8
-        }
-      },
-      "toolCalls": 79,
-      "invalidToolCalls": 5,
-      "decisionMedianMs": 973,
-      "decisionP90Ms": 2110,
-      "decisionMaxMs": 5144,
-      "generatedTokens": 2185,
-      "loadSeconds": 2.2,
-      "peakMemoryGigabytes": 12.68,
-      "passScores": [
-        66,
-        64,
-        66
-      ]
-    },
-    {
-      "id": "qwen3.5-9b",
-      "score": 65,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 76,
-          "points": 34.1,
-          "why": "88% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 64,
-          "points": 9.5,
-          "why": "serious mistakes on 9% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 42,
-          "points": 10.5,
-          "why": "2.3 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 52,
-          "points": 5.2,
-          "why": "3.0 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Qwen3.5 9B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-9B-Q4_K_M.gguf",
-          "bytes": 5680522464,
-          "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
-        }
-      ],
-      "sizeGigabytes": 5.68,
-      "turnsPassed": 0.8788,
-      "seriousMistakes": 3,
-      "minorOnly": 2,
-      "byKind": {
-        "requests": {
-          "passed": 15,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 17,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 2298,
-      "decisionP90Ms": 3043,
-      "decisionMaxMs": 4345,
-      "generatedTokens": 1340,
-      "loadSeconds": 0.7,
-      "peakMemoryGigabytes": 9.9,
-      "passScores": [
-        62,
-        65,
-        69
-      ]
-    },
-    {
-      "id": "gemma-4-26b-a4b",
-      "score": 63,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 58,
-          "points": 25.9,
-          "why": "79% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 27,
-          "points": 4.1,
-          "why": "serious mistakes on 18% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 80,
-          "points": 4,
-          "why": "4% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 77,
-          "points": 19.4,
-          "why": "0.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "1.0 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Gemma 4 26B-A4B (Q4_0)",
-      "modelClass": "mixture of experts",
-      "maker": "Google",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF",
-      "files": [
-        {
-          "name": "gemma-4-26B-A4B-it-Q4_0.gguf",
-          "bytes": 14618145824,
-          "sha256": "d208665ab1cd3a69f7a9a4bc59430e8448c8093d9b06334f566ac59d6d504a03"
-        }
-      ],
-      "sizeGigabytes": 14.62,
-      "turnsPassed": 0.7879,
-      "seriousMistakes": 6,
-      "minorOnly": 2,
-      "byKind": {
-        "requests": {
-          "passed": 15,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 5,
-          "total": 8
-        }
-      },
-      "toolCalls": 25,
-      "invalidToolCalls": 1,
-      "decisionMedianMs": 662,
-      "decisionP90Ms": 959,
-      "decisionMaxMs": 1136,
-      "generatedTokens": 743,
-      "loadSeconds": 10.1,
-      "peakMemoryGigabytes": 23.35,
-      "passScores": [
-        63
-      ]
-    },
-    {
-      "id": "nemotron-3.5-bolt-e4b",
-      "score": 62,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 39,
-          "points": 17.7,
-          "why": "70% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 52,
-          "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 86,
-          "points": 21.4,
-          "why": "0.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.8 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Nemotron 3.5 Bolt E4B (UD-Q4_K_XL)",
-      "modelClass": "small",
-      "maker": "NVIDIA",
-      "licence": "NVIDIA Open Model",
-      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "files": [
-        {
-          "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf",
-          "bytes": 5060482240,
-          "sha256": "84ff34f5834b929043f5ae74799e8d562d4056998f6a5923ceb44831e8ad84d6"
-        }
-      ],
-      "sizeGigabytes": 5.06,
-      "turnsPassed": 0.697,
-      "seriousMistakes": 4,
-      "minorOnly": 12,
-      "byKind": {
-        "requests": {
-          "passed": 4,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 5,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 497,
-      "decisionP90Ms": 804,
-      "decisionMaxMs": 1019,
-      "generatedTokens": 453,
-      "loadSeconds": 2.8,
-      "peakMemoryGigabytes": 7.13,
-      "passScores": [
-        62,
-        61,
-        90
-      ]
-    },
-    {
-      "id": "gemma-4-e2b-q8",
-      "score": 59,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 27,
-          "points": 12.3,
-          "why": "64% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 52,
-          "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 96,
-          "points": 24,
-          "why": "0.3 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.4 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
-      "name": "Gemma 4 E2B (Q8_0)",
-      "modelClass": "small",
-      "maker": "Google",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
-      "files": [
-        {
-          "name": "gemma-4-E2B-it-Q8_0.gguf",
-          "bytes": 5048352864,
-          "sha256": "605d3c2647d7c58c1e4b5375ccb5702acf94c2611b4c8d4877812f8fdd32d053"
-        }
-      ],
-      "sizeGigabytes": 5.05,
-      "turnsPassed": 0.6364,
-      "seriousMistakes": 4,
-      "minorOnly": 16,
-      "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 343,
-      "decisionP90Ms": 416,
-      "decisionMaxMs": 508,
-      "generatedTokens": 345,
-      "loadSeconds": 0.6,
-      "peakMemoryGigabytes": 5.95,
-      "passScores": [
-        59,
-        72,
-        59
-      ]
-    },
-    {
       "id": "gemma-4-e4b",
-      "score": 58,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 30,
-          "points": 13.6,
-          "why": "65% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 52,
-          "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 87,
-          "points": 21.9,
-          "why": "0.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.6 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
       "name": "Gemma 4 E4B (Q4_0)",
-      "modelClass": "small",
-      "maker": "Google",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
       "files": [
         {
           "name": "gemma-4-E4B-it-Q4_0.gguf",
@@ -3342,93 +2849,367 @@
           "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2"
         }
       ],
-      "sizeGigabytes": 4.59,
-      "turnsPassed": 0.6515,
-      "seriousMistakes": 4,
-      "minorOnly": 15,
+      "maker": "Google",
+      "score": 73,
       "byKind": {
-        "requests": {
-          "passed": 1,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 12
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 2,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 466,
-      "decisionP90Ms": 586,
-      "decisionMaxMs": 919,
-      "generatedTokens": 458,
-      "loadSeconds": 0.6,
-      "peakMemoryGigabytes": 6.65,
+      "source": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "83% of turns right",
+          "area": "Right outcome",
+          "score": 67,
+          "points": 30,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 9% of turns",
+          "area": "Serious mistakes",
+          "score": 64,
+          "points": 9.5,
+          "weight": 15
+        },
+        {
+          "why": "11% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 44,
+          "points": 2.2,
+          "weight": 5
+        },
+        {
+          "why": "0.5 s typical wait",
+          "area": "Typical wait",
+          "score": 83,
+          "points": 20.8,
+          "weight": 25
+        },
+        {
+          "why": "0.7 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 5,
+      "strengths": [],
+      "toolCalls": 18,
+      "modelClass": "small",
       "passScores": [
-        56,
+        75,
+        57,
+        73
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.8333,
+      "decisionMaxMs": 1237,
+      "decisionP90Ms": 707,
+      "sizeGigabytes": 4.59,
+      "generatedTokens": 783,
+      "seriousMistakes": 3,
+      "decisionMedianMs": 537,
+      "invalidToolCalls": 2,
+      "peakMemoryGigabytes": 6.91
+    },
+    {
+      "id": "g9v3-3b",
+      "name": "G9v3 3B (Q4_K_M)",
+      "files": [
+        {
+          "name": "ai9stars_G9v3-3B-Q4_K_M.gguf",
+          "bytes": 1902590528,
+          "sha256": "0a14c40b1cb02ec21643fb9f080d8bbfea27bb4b6e1f9f6c9ad87db5051af0a1"
+        }
+      ],
+      "maker": "ai9stars",
+      "score": 66,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 10
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/bartowski/ai9stars_G9v3-3B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "82% of turns right",
+          "area": "Right outcome",
+          "score": 64,
+          "points": 28.6,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 6% of turns",
+          "area": "Serious mistakes",
+          "score": 76,
+          "points": 11.4,
+          "weight": 15
+        },
+        {
+          "why": "19% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 5,
+          "points": 0.2,
+          "weight": 5
+        },
+        {
+          "why": "0.9 s typical wait",
+          "area": "Typical wait",
+          "score": 67,
+          "points": 16.9,
+          "weight": 25
+        },
+        {
+          "why": "1.3 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 89,
+          "points": 8.9,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 8,
+      "strengths": [],
+      "toolCalls": 21,
+      "modelClass": "small",
+      "passScores": [
+        66,
+        64,
+        68
+      ],
+      "weaknesses": [],
+      "loadSeconds": 1.5,
+      "turnsPassed": 0.8182,
+      "decisionMaxMs": 1651,
+      "decisionP90Ms": 1284,
+      "sizeGigabytes": 1.9,
+      "generatedTokens": 1347,
+      "seriousMistakes": 2,
+      "decisionMedianMs": 940,
+      "invalidToolCalls": 4,
+      "peakMemoryGigabytes": 5.69
+    },
+    {
+      "id": "ministral-3-3b",
+      "name": "Ministral 3 3B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "bytes": 2147023008,
+          "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
+        }
+      ],
+      "maker": "Mistral",
+      "score": 61,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 5
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 14
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "76% of turns right",
+          "area": "Right outcome",
+          "score": 52,
+          "points": 23.2,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 15% of turns",
+          "area": "Serious mistakes",
+          "score": 39,
+          "points": 5.9,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.7 s typical wait",
+          "area": "Typical wait",
+          "score": 75,
+          "points": 18.7,
+          "weight": 25
+        },
+        {
+          "why": "1.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 81,
+          "points": 8.1,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 6,
+      "strengths": [],
+      "toolCalls": 28,
+      "modelClass": "small",
+      "passScores": [
         61,
+        37,
+        75
+      ],
+      "weaknesses": [],
+      "loadSeconds": 1.6,
+      "turnsPassed": 0.7576,
+      "decisionMaxMs": 2338,
+      "decisionP90Ms": 1537,
+      "sizeGigabytes": 2.15,
+      "generatedTokens": 1515,
+      "seriousMistakes": 5,
+      "decisionMedianMs": 722,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 9.28
+    },
+    {
+      "id": "gemma-4-e2b-q8",
+      "name": "Gemma 4 E2B (Q8_0)",
+      "files": [
+        {
+          "name": "gemma-4-E2B-it-Q8_0.gguf",
+          "bytes": 5048352864,
+          "sha256": "605d3c2647d7c58c1e4b5375ccb5702acf94c2611b4c8d4877812f8fdd32d053"
+        }
+      ],
+      "maker": "Google",
+      "score": 57,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "64% of turns right",
+          "area": "Right outcome",
+          "score": 27,
+          "points": 12.3,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 12% of turns",
+          "area": "Serious mistakes",
+          "score": 52,
+          "points": 7.7,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.5 s typical wait",
+          "area": "Typical wait",
+          "score": 87,
+          "points": 21.6,
+          "weight": 25
+        },
+        {
+          "why": "0.6 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 16,
+      "strengths": [],
+      "toolCalls": 0,
+      "modelClass": "small",
+      "passScores": [
+        57,
+        57,
         58
-      ]
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.6364,
+      "decisionMaxMs": 675,
+      "decisionP90Ms": 564,
+      "sizeGigabytes": 5.05,
+      "generatedTokens": 345,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 481,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 6.14
     },
     {
       "id": "nemotron-3-nano-4b",
-      "score": 52,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 21,
-          "points": 9.5,
-          "why": "61% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 88,
-          "points": 21.9,
-          "why": "0.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.5 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [
-        "61% of turns right"
-      ],
       "name": "Nemotron 3 Nano 4B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "NVIDIA",
-      "licence": "NVIDIA Open Model",
-      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
       "files": [
         {
           "name": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
@@ -3436,373 +3217,273 @@
           "sha256": "be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2"
         }
       ],
-      "sizeGigabytes": 2.84,
-      "turnsPassed": 0.6061,
-      "seriousMistakes": 5,
-      "minorOnly": 16,
+      "maker": "NVIDIA",
+      "score": 57,
       "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 461,
-      "decisionP90Ms": 519,
-      "decisionMaxMs": 574,
-      "generatedTokens": 204,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 6.96,
-      "passScores": [
-        52,
-        57,
-        52
-      ]
-    },
-    {
-      "id": "qwen3.5-2b",
-      "score": 50,
-      "coverage": 100,
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+      "licence": "NVIDIA Open Model",
+      "missing": [],
       "reasons": [
         {
+          "why": "64% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 33,
-          "points": 15,
-          "why": "67% of turns right"
+          "score": 27,
+          "points": 12.3,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 12% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
+          "score": 52,
+          "points": 7.7,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.4 s typical wait",
+          "area": "Typical wait",
+          "score": 90,
+          "points": 22.6,
+          "weight": 25
+        },
+        {
+          "why": "0.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 16,
+      "strengths": [],
+      "toolCalls": 0,
+      "modelClass": "small",
+      "passScores": [
+        81,
+        54,
+        57
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.4,
+      "turnsPassed": 0.6364,
+      "decisionMaxMs": 576,
+      "decisionP90Ms": 476,
+      "sizeGigabytes": 2.84,
+      "generatedTokens": 316,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 419,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 7.17
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini 26B-A3B (UD-Q4_K_M)",
+      "files": [
+        {
+          "name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+          "bytes": 16610543328,
+          "sha256": "f90c5a4df44d335ac9f9eea2a15c31d6c5a377b1b3cd9ff7fc2cf123f3cdf7e1"
+        }
+      ],
+      "maker": "Thinking Machines Lab",
+      "score": 54,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 16
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "88% of turns right",
+          "area": "Right outcome",
+          "score": 76,
+          "points": 34.1,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 12% of turns",
+          "area": "Serious mistakes",
+          "score": 52,
+          "points": 7.7,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "3.7 s typical wait",
+          "area": "Typical wait",
+          "score": 29,
+          "points": 7.2,
+          "weight": 25
+        },
+        {
+          "why": "10.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
           "score": 0,
           "points": 0,
-          "why": "serious mistakes on 30% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 81,
-          "points": 20.2,
-          "why": "0.6 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.7 s for the slowest 1 in 10"
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 0,
       "strengths": [],
+      "toolCalls": 26,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        54
+      ],
       "weaknesses": [],
-      "name": "Qwen3.5 2B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-2B-Q4_K_M.gguf",
-          "bytes": 1280835840,
-          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
-        }
-      ],
-      "sizeGigabytes": 1.28,
-      "turnsPassed": 0.6667,
-      "seriousMistakes": 10,
-      "minorOnly": 2,
-      "byKind": {
-        "requests": {
-          "passed": 13,
-          "total": 20
-        },
-        "questions": {
-          "passed": 3,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 4,
-          "total": 8
-        }
-      },
-      "toolCalls": 62,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 588,
-      "decisionP90Ms": 702,
-      "decisionMaxMs": 814,
-      "generatedTokens": 3791,
-      "loadSeconds": 0.9,
-      "peakMemoryGigabytes": 3.07,
-      "passScores": [
-        50,
-        39,
-        69
-      ]
-    },
-    {
-      "id": "minicpm5-1b",
-      "score": 49,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 21,
-          "points": 9.5,
-          "why": "61% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 76,
-          "points": 18.9,
-          "why": "0.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 98,
-          "points": 9.8,
-          "why": "1.0 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [
-        "61% of turns right"
-      ],
-      "name": "MiniCPM5 1B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "OpenBMB",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF",
-      "files": [
-        {
-          "name": "MiniCPM5-1B-Q4_K_M.gguf",
-          "bytes": 688065920,
-          "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa"
-        }
-      ],
-      "sizeGigabytes": 0.69,
-      "turnsPassed": 0.6061,
-      "seriousMistakes": 5,
-      "minorOnly": 16,
-      "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 1,
-          "total": 1
-        },
-        "video": {
-          "passed": 7,
-          "total": 8
-        }
-      },
-      "toolCalls": 3,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 704,
-      "decisionP90Ms": 1042,
+      "loadSeconds": 11.2,
+      "turnsPassed": 0.8788,
       "decisionMaxMs": 10000,
-      "generatedTokens": 2772,
-      "loadSeconds": 0.3,
-      "peakMemoryGigabytes": 2.46,
-      "passScores": [
-        46,
-        49,
-        50
-      ]
+      "decisionP90Ms": 10000,
+      "sizeGigabytes": 16.61,
+      "generatedTokens": 2634,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 3656,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 26.61
     },
     {
-      "id": "qwen3.5-0.8b",
-      "score": 48,
-      "coverage": 100,
+      "id": "qwen3.5-0.8b-q8",
+      "name": "Qwen3.5 0.8B (Q8_0)",
+      "files": [
+        {
+          "name": "Qwen3.5-0.8B-Q8_0.gguf",
+          "bytes": 811843840,
+          "sha256": "0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c"
+        }
+      ],
+      "maker": "Qwen",
+      "score": 52,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 7
+        },
+        "questions": {
+          "total": 4,
+          "passed": 1
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
       "reasons": [
         {
+          "why": "64% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 15,
-          "points": 6.8,
-          "why": "58% of turns right"
+          "score": 27,
+          "points": 12.3,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 21% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
           "score": 15,
           "points": 2.3,
-          "why": "serious mistakes on 21% of turns"
+          "weight": 15
         },
         {
+          "why": "0% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
-          "score": 84,
-          "points": 4.2,
-          "why": "3% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
           "score": 100,
-          "points": 25,
-          "why": "0.3 s typical wait"
+          "points": 5,
+          "weight": 5
         },
         {
+          "why": "0.4 s typical wait",
+          "area": "Typical wait",
+          "score": 90,
+          "points": 22.6,
+          "weight": 25
+        },
+        {
+          "why": "0.9 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
           "score": 100,
           "points": 10,
-          "why": "0.4 s for the slowest 1 in 10"
+          "weight": 10
         }
       ],
-      "missing": [],
-      "strengths": [
-        "0.3 s typical wait"
-      ],
-      "weaknesses": [
-        "58% of turns right"
-      ],
-      "name": "Qwen3.5 0.8B (Q4_K_M)",
+      "coverage": 100,
+      "minorOnly": 10,
+      "strengths": [],
+      "toolCalls": 36,
       "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
-          "bytes": 532517120,
-          "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
-        }
-      ],
-      "sizeGigabytes": 0.53,
-      "turnsPassed": 0.5758,
-      "seriousMistakes": 7,
-      "minorOnly": 14,
-      "byKind": {
-        "requests": {
-          "passed": 6,
-          "total": 20
-        },
-        "questions": {
-          "passed": 2,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 4,
-          "total": 8
-        }
-      },
-      "toolCalls": 62,
-      "invalidToolCalls": 2,
-      "decisionMedianMs": 300,
-      "decisionP90Ms": 439,
-      "decisionMaxMs": 1184,
-      "generatedTokens": 3283,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 2.32,
       "passScores": [
-        50,
-        37,
-        48
-      ]
+        67,
+        52,
+        32
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.4,
+      "turnsPassed": 0.6364,
+      "decisionMaxMs": 1261,
+      "decisionP90Ms": 856,
+      "sizeGigabytes": 0.81,
+      "generatedTokens": 3265,
+      "seriousMistakes": 7,
+      "decisionMedianMs": 420,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 2.79
     },
     {
       "id": "xlam-2-3b",
-      "score": 45,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 27,
-          "points": 12.3,
-          "why": "64% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 52,
-          "points": 7.7,
-          "why": "serious mistakes on 12% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 57,
-          "points": 14.2,
-          "why": "1.4 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 61,
-          "points": 6.1,
-          "why": "2.4 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [],
       "name": "xLAM-2 3B fc-r (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Salesforce",
-      "licence": "CC-BY-NC-4.0",
-      "source": "https://huggingface.co/Salesforce/xLAM-2-3b-fc-r-gguf",
       "files": [
         {
           "name": "xLAM-2-3B-fc-r-Q4_K_M.gguf",
@@ -3810,93 +3491,371 @@
           "sha256": "bd1a0480eadf5eddced7159e4b7aa68cc3cb47715d7410c99d3b4c485e47ae43"
         }
       ],
-      "sizeGigabytes": 1.93,
-      "turnsPassed": 0.6364,
-      "seriousMistakes": 4,
-      "minorOnly": 16,
+      "maker": "Salesforce",
+      "score": 51,
       "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 1359,
-      "decisionP90Ms": 2445,
-      "decisionMaxMs": 3467,
-      "generatedTokens": 3329,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 4.49,
-      "passScores": [
-        45,
-        50,
-        45
-      ]
-    },
-    {
-      "id": "xlam-2-8b",
-      "score": 44,
-      "coverage": 100,
+      "source": "https://huggingface.co/Salesforce/xLAM-2-3b-fc-r-gguf",
+      "licence": "CC-BY-NC-4.0",
+      "missing": [],
       "reasons": [
         {
+          "why": "64% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 21,
-          "points": 9.5,
-          "why": "61% of turns right"
+          "score": 27,
+          "points": 12.3,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 12% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
+          "score": 52,
+          "points": 7.7,
+          "weight": 15
         },
         {
+          "why": "0% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
           "score": 100,
           "points": 5,
-          "why": "0% of calls invalid"
+          "weight": 5
         },
         {
+          "why": "0.9 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 66,
-          "points": 16.4,
-          "why": "1.0 s typical wait"
+          "score": 69,
+          "points": 17.2,
+          "weight": 25
         },
         {
+          "why": "1.3 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
-          "score": 75,
-          "points": 7.5,
-          "why": "1.8 s for the slowest 1 in 10"
+          "score": 89,
+          "points": 8.9,
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 16,
       "strengths": [],
+      "toolCalls": 0,
+      "modelClass": "small",
+      "passScores": [
+        53,
+        40,
+        51
+      ],
+      "weaknesses": [],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.6364,
+      "decisionMaxMs": 1283,
+      "decisionP90Ms": 1283,
+      "sizeGigabytes": 1.93,
+      "generatedTokens": 434,
+      "seriousMistakes": 4,
+      "decisionMedianMs": 890,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 4.67
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4-mini 3.8B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Phi-4-mini-instruct-Q4_K_M.gguf",
+          "bytes": 2491874272,
+          "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a"
+        }
+      ],
+      "maker": "Microsoft",
+      "score": 50,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+      "licence": "MIT",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "61% of turns right",
+          "area": "Right outcome",
+          "score": 21,
+          "points": 9.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 15% of turns",
+          "area": "Serious mistakes",
+          "score": 39,
+          "points": 5.9,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 79,
+          "points": 19.7,
+          "weight": 25
+        },
+        {
+          "why": "1.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 16,
+      "strengths": [],
+      "toolCalls": 0,
+      "modelClass": "small",
+      "passScores": [
+        51,
+        50,
+        45
+      ],
       "weaknesses": [
         "61% of turns right"
       ],
-      "name": "xLAM-2 8B fc-r (Q4_K_M)",
+      "loadSeconds": 1.2,
+      "turnsPassed": 0.6061,
+      "decisionMaxMs": 2315,
+      "decisionP90Ms": 988,
+      "sizeGigabytes": 2.49,
+      "generatedTokens": 1427,
+      "seriousMistakes": 5,
+      "decisionMedianMs": 628,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 11.1
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "name": "Qwen3.5 0.8B (Q4_K_M)",
+      "files": [
+        {
+          "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+          "bytes": 532517120,
+          "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+        }
+      ],
+      "maker": "Qwen",
+      "score": 48,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 3
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 11
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "61% of turns right",
+          "area": "Right outcome",
+          "score": 21,
+          "points": 9.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 30% of turns",
+          "area": "Serious mistakes",
+          "score": 0,
+          "points": 0,
+          "weight": 15
+        },
+        {
+          "why": "6% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 72,
+          "points": 3.6,
+          "weight": 5
+        },
+        {
+          "why": "0.3 s typical wait",
+          "area": "Typical wait",
+          "score": 99,
+          "points": 24.7,
+          "weight": 25
+        },
+        {
+          "why": "0.5 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 100,
+          "points": 10,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 6,
+      "strengths": [
+        "0.3 s typical wait"
+      ],
+      "toolCalls": 36,
       "modelClass": "small",
-      "maker": "Salesforce",
-      "licence": "CC-BY-NC-4.0",
-      "source": "https://huggingface.co/Salesforce/Llama-xLAM-2-8b-fc-r-gguf",
+      "passScores": [
+        48,
+        42,
+        61
+      ],
+      "weaknesses": [
+        "61% of turns right"
+      ],
+      "loadSeconds": 0.7,
+      "turnsPassed": 0.6061,
+      "decisionMaxMs": 602,
+      "decisionP90Ms": 540,
+      "sizeGigabytes": 0.53,
+      "generatedTokens": 1908,
+      "seriousMistakes": 10,
+      "decisionMedianMs": 312,
+      "invalidToolCalls": 2,
+      "peakMemoryGigabytes": 2.51
+    },
+    {
+      "id": "lfm2.5-8b-a1b",
+      "name": "LFM2.5 8B-A1B (Q4_K_M)",
+      "files": [
+        {
+          "name": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+          "bytes": 5155564768,
+          "sha256": "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0"
+        }
+      ],
+      "maker": "Liquid AI",
+      "score": 47,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 8
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 6
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF",
+      "licence": "LFM Open",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "74% of turns right",
+          "area": "Right outcome",
+          "score": 48,
+          "points": 21.8,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 9% of turns",
+          "area": "Serious mistakes",
+          "score": 64,
+          "points": 9.5,
+          "weight": 15
+        },
+        {
+          "why": "11% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 46,
+          "points": 2.3,
+          "weight": 5
+        },
+        {
+          "why": "2.1 s typical wait",
+          "area": "Typical wait",
+          "score": 45,
+          "points": 11.2,
+          "weight": 25
+        },
+        {
+          "why": "5.4 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 27,
+          "points": 2.7,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 11,
+      "strengths": [],
+      "toolCalls": 37,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        47
+      ],
+      "weaknesses": [],
+      "loadSeconds": 2.9,
+      "turnsPassed": 0.7424,
+      "decisionMaxMs": 10000,
+      "decisionP90Ms": 5352,
+      "sizeGigabytes": 5.16,
+      "generatedTokens": 24791,
+      "seriousMistakes": 3,
+      "decisionMedianMs": 2068,
+      "invalidToolCalls": 4,
+      "peakMemoryGigabytes": 6.43
+    },
+    {
+      "id": "xlam-2-8b",
+      "name": "xLAM-2 8B fc-r (Q4_K_M)",
       "files": [
         {
           "name": "Llama-xLAM-2-8B-fc-r-Q4_K_M.gguf",
@@ -3904,41 +3863,89 @@
           "sha256": "eb10b40d36c80e81a66f80464a2b009f481c4cc5b1926ed36693239fa62dd7e9"
         }
       ],
-      "sizeGigabytes": 4.92,
-      "turnsPassed": 0.6061,
-      "seriousMistakes": 5,
-      "minorOnly": 16,
+      "maker": "Salesforce",
+      "score": 44,
       "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
         }
       },
+      "source": "https://huggingface.co/Salesforce/Llama-xLAM-2-8b-fc-r-gguf",
+      "licence": "CC-BY-NC-4.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "61% of turns right",
+          "area": "Right outcome",
+          "score": 21,
+          "points": 9.5,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 15% of turns",
+          "area": "Serious mistakes",
+          "score": 39,
+          "points": 5.9,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "1.0 s typical wait",
+          "area": "Typical wait",
+          "score": 66,
+          "points": 16.5,
+          "weight": 25
+        },
+        {
+          "why": "1.9 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 73,
+          "points": 7.3,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 16,
+      "strengths": [],
       "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 998,
-      "decisionP90Ms": 1765,
-      "decisionMaxMs": 4656,
-      "generatedTokens": 759,
-      "loadSeconds": 3.1,
-      "peakMemoryGigabytes": 13.38,
+      "modelClass": "small",
       "passScores": [
+        43,
         44,
-        46,
-        43
-      ]
+        52
+      ],
+      "weaknesses": [
+        "61% of turns right"
+      ],
+      "loadSeconds": 1,
+      "turnsPassed": 0.6061,
+      "decisionMaxMs": 2144,
+      "decisionP90Ms": 1855,
+      "sizeGigabytes": 4.92,
+      "generatedTokens": 677,
+      "seriousMistakes": 5,
+      "decisionMedianMs": 993,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 13.59
     },
     {
       "byKind": {
@@ -4029,242 +4036,102 @@
       "weaknesses": []
     },
     {
-      "id": "phi-4-mini",
-      "score": 41,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 21,
-          "points": 9.5,
-          "why": "61% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 53,
-          "points": 13.3,
-          "why": "1.6 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 72,
-          "points": 7.2,
-          "why": "1.9 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [
-        "61% of turns right"
-      ],
-      "name": "Phi-4-mini 3.8B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Microsoft",
-      "licence": "MIT",
-      "source": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+      "id": "qwen3.5-2b",
+      "name": "Qwen3.5 2B (Q4_K_M)",
       "files": [
         {
-          "name": "Phi-4-mini-instruct-Q4_K_M.gguf",
-          "bytes": 2491874272,
-          "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a"
+          "name": "Qwen3.5-2B-Q4_K_M.gguf",
+          "bytes": 1280835840,
+          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
         }
       ],
-      "sizeGigabytes": 2.49,
-      "turnsPassed": 0.6061,
-      "seriousMistakes": 5,
-      "minorOnly": 16,
+      "maker": "Qwen",
+      "score": 39,
       "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 2
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 11
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
         }
       },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 1555,
-      "decisionP90Ms": 1927,
-      "decisionMaxMs": 2593,
-      "generatedTokens": 3121,
-      "loadSeconds": 0.8,
-      "peakMemoryGigabytes": 10.94,
-      "passScores": [
-        45,
-        41,
-        40
-      ]
-    },
-    {
-      "id": "qwen3.5-0.8b-q8",
-      "score": 41,
-      "coverage": 100,
+      "source": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
       "reasons": [
         {
+          "why": "56% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 24,
-          "points": 10.9,
-          "why": "62% of turns right"
+          "score": 12,
+          "points": 5.5,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 36% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
           "score": 0,
           "points": 0,
-          "why": "serious mistakes on 27% of turns"
+          "weight": 15
         },
         {
+          "why": "10% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
-          "score": 6,
-          "points": 0.3,
-          "why": "19% of calls invalid"
+          "score": 48,
+          "points": 2.4,
+          "weight": 5
         },
         {
+          "why": "0.5 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 83,
-          "points": 20.6,
-          "why": "0.6 s typical wait"
+          "score": 86,
+          "points": 21.4,
+          "weight": 25
         },
         {
+          "why": "1.0 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
-          "score": 87,
-          "points": 8.7,
-          "why": "1.4 s for the slowest 1 in 10"
+          "score": 100,
+          "points": 10,
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 5,
       "strengths": [],
-      "weaknesses": [],
-      "name": "Qwen3.5 0.8B (Q8_0)",
+      "toolCalls": 67,
       "modelClass": "small",
-      "maker": "Qwen",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
-      "files": [
-        {
-          "name": "Qwen3.5-0.8B-Q8_0.gguf",
-          "bytes": 811843840,
-          "sha256": "0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c"
-        }
-      ],
-      "sizeGigabytes": 0.81,
-      "turnsPassed": 0.6212,
-      "seriousMistakes": 9,
-      "minorOnly": 7,
-      "byKind": {
-        "requests": {
-          "passed": 10,
-          "total": 20
-        },
-        "questions": {
-          "passed": 3,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 4,
-          "total": 8
-        }
-      },
-      "toolCalls": 64,
-      "invalidToolCalls": 12,
-      "decisionMedianMs": 554,
-      "decisionP90Ms": 1360,
-      "decisionMaxMs": 2487,
-      "generatedTokens": 5752,
-      "loadSeconds": 0.7,
-      "peakMemoryGigabytes": 2.61,
       "passScores": [
-        41,
-        45,
-        34
-      ]
+        66,
+        39,
+        28
+      ],
+      "weaknesses": [
+        "56% of turns right"
+      ],
+      "loadSeconds": 0.6,
+      "turnsPassed": 0.5606,
+      "decisionMaxMs": 2131,
+      "decisionP90Ms": 960,
+      "sizeGigabytes": 1.28,
+      "generatedTokens": 3438,
+      "seriousMistakes": 12,
+      "decisionMedianMs": 497,
+      "invalidToolCalls": 7,
+      "peakMemoryGigabytes": 3.29
     },
     {
       "id": "lfm3-1.7b",
-      "score": 39,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 6,
-          "points": 2.7,
-          "why": "53% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 0,
-          "points": 0,
-          "why": "serious mistakes on 36% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 76,
-          "points": 3.8,
-          "why": "5% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 88,
-          "points": 21.9,
-          "why": "0.5 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 100,
-          "points": 10,
-          "why": "0.8 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [],
-      "weaknesses": [
-        "53% of turns right"
-      ],
       "name": "LFM3 1.7B (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Liquid AI",
-      "licence": "LFM Open",
-      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
       "files": [
         {
           "name": "LFM3-1.7B-Q4_K_M.gguf",
@@ -4272,189 +4139,93 @@
           "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
         }
       ],
-      "sizeGigabytes": 1.1,
-      "turnsPassed": 0.5303,
-      "seriousMistakes": 12,
-      "minorOnly": 7,
+      "maker": "Liquid AI",
+      "score": 39,
       "byKind": {
-        "requests": {
-          "passed": 12,
-          "total": 20
-        },
-        "questions": {
-          "passed": 1,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 1
         },
         "cannotDo": {
-          "passed": 0,
-          "total": 1
+          "total": 1,
+          "passed": 0
         },
-        "video": {
-          "passed": 1,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 10
+        },
+        "questions": {
+          "total": 4,
+          "passed": 0
         }
       },
-      "toolCalls": 106,
-      "invalidToolCalls": 5,
-      "decisionMedianMs": 462,
-      "decisionP90Ms": 818,
-      "decisionMaxMs": 1206,
-      "generatedTokens": 3198,
-      "loadSeconds": 0.4,
-      "peakMemoryGigabytes": 2.28,
-      "passScores": [
-        62,
-        39,
-        36
-      ]
-    },
-    {
-      "id": "smollm3-3b",
-      "score": 32,
-      "coverage": 100,
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+      "licence": "LFM Open",
+      "missing": [],
       "reasons": [
         {
+          "why": "52% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 21,
-          "points": 9.5,
-          "why": "61% of turns right"
+          "score": 3,
+          "points": 1.4,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 30% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
-          "score": 39,
-          "points": 5.9,
-          "why": "serious mistakes on 15% of turns"
+          "score": 0,
+          "points": 0,
+          "weight": 15
         },
         {
+          "why": "1% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
+          "score": 95,
+          "points": 4.7,
+          "weight": 5
         },
         {
+          "why": "0.4 s typical wait",
           "area": "Typical wait",
-          "weight": 25,
-          "score": 36,
-          "points": 9,
-          "why": "2.8 s typical wait"
+          "score": 93,
+          "points": 23.2,
+          "weight": 25
         },
         {
+          "why": "0.5 s for the slowest 1 in 10",
           "area": "Slow wait",
-          "weight": 10,
-          "score": 29,
-          "points": 2.9,
-          "why": "5.2 s for the slowest 1 in 10"
+          "score": 100,
+          "points": 10,
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 12,
       "strengths": [],
-      "weaknesses": [
-        "61% of turns right"
-      ],
-      "name": "SmolLM3 3B (Q4_K_M)",
+      "toolCalls": 92,
       "modelClass": "small",
-      "maker": "Hugging Face",
-      "licence": "Apache-2.0",
-      "source": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF",
-      "files": [
-        {
-          "name": "SmolLM3-Q4_K_M.gguf",
-          "bytes": 1915305312,
-          "sha256": "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e"
-        }
-      ],
-      "sizeGigabytes": 1.92,
-      "turnsPassed": 0.6061,
-      "seriousMistakes": 5,
-      "minorOnly": 16,
-      "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 2833,
-      "decisionP90Ms": 5152,
-      "decisionMaxMs": 8513,
-      "generatedTokens": 7774,
-      "loadSeconds": 0.5,
-      "peakMemoryGigabytes": 6.78,
       "passScores": [
-        34,
-        32,
-        7
-      ]
+        45,
+        38,
+        39
+      ],
+      "weaknesses": [
+        "52% of turns right"
+      ],
+      "loadSeconds": 0.3,
+      "turnsPassed": 0.5152,
+      "decisionMaxMs": 1466,
+      "decisionP90Ms": 452,
+      "sizeGigabytes": 1.1,
+      "generatedTokens": 3704,
+      "seriousMistakes": 10,
+      "decisionMedianMs": 387,
+      "invalidToolCalls": 1,
+      "peakMemoryGigabytes": 2.47
     },
     {
       "id": "functiongemma-270m",
-      "score": 30,
-      "coverage": 100,
-      "reasons": [
-        {
-          "area": "Right outcome",
-          "weight": 45,
-          "score": 0,
-          "points": 0,
-          "why": "41% of turns right"
-        },
-        {
-          "area": "Serious mistakes",
-          "weight": 15,
-          "score": 0,
-          "points": 0,
-          "why": "serious mistakes on 52% of turns"
-        },
-        {
-          "area": "Clean tool calls",
-          "weight": 5,
-          "score": 100,
-          "points": 5,
-          "why": "0% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 100,
-          "points": 25,
-          "why": "0.1 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 0,
-          "points": 0,
-          "why": "10.0 s for the slowest 1 in 10"
-        }
-      ],
-      "missing": [],
-      "strengths": [
-        "0.1 s typical wait"
-      ],
-      "weaknesses": [
-        "41% of turns right"
-      ],
       "name": "FunctionGemma 270M (Q4_K_M)",
-      "modelClass": "small",
-      "maker": "Google",
-      "licence": "Gemma",
-      "source": "https://huggingface.co/unsloth/functiongemma-270m-it-GGUF",
       "files": [
         {
           "name": "functiongemma-270m-it-Q4_K_M.gguf",
@@ -4462,131 +4233,89 @@
           "sha256": "7474135cf63b5de86bd29d2feb92c644d48e9df5e1ac31550662af373c67d0fc"
         }
       ],
-      "sizeGigabytes": 0.25,
-      "turnsPassed": 0.4091,
-      "seriousMistakes": 17,
-      "minorOnly": 5,
+      "maker": "Google",
+      "score": 33,
       "byKind": {
-        "requests": {
-          "passed": 0,
-          "total": 20
-        },
-        "questions": {
-          "passed": 2,
-          "total": 4
+        "video": {
+          "total": 8,
+          "passed": 8
         },
         "cannotDo": {
-          "passed": 1,
-          "total": 1
+          "total": 1,
+          "passed": 1
         },
-        "video": {
-          "passed": 8,
-          "total": 8
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 2
         }
       },
-      "toolCalls": 0,
-      "invalidToolCalls": 0,
-      "decisionMedianMs": 117,
-      "decisionP90Ms": 10000,
-      "decisionMaxMs": 10000,
-      "generatedTokens": 172,
-      "loadSeconds": 0.3,
-      "peakMemoryGigabytes": 0.98,
-      "passScores": [
-        30,
-        30,
-        30
-      ]
-    },
-    {
-      "id": "lfm2.5-8b-a1b",
-      "score": 29,
-      "coverage": 100,
+      "source": "https://huggingface.co/unsloth/functiongemma-270m-it-GGUF",
+      "licence": "Gemma",
+      "missing": [],
       "reasons": [
         {
+          "why": "56% of turns right",
           "area": "Right outcome",
-          "weight": 45,
-          "score": 30,
-          "points": 13.6,
-          "why": "65% of turns right"
+          "score": 12,
+          "points": 5.5,
+          "weight": 45
         },
         {
+          "why": "serious mistakes on 21% of turns",
           "area": "Serious mistakes",
-          "weight": 15,
           "score": 15,
           "points": 2.3,
-          "why": "serious mistakes on 21% of turns"
+          "weight": 15
         },
         {
+          "why": "0% of calls invalid",
           "area": "Clean tool calls",
-          "weight": 5,
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "0.6 s typical wait",
+          "area": "Typical wait",
+          "score": 81,
+          "points": 20.3,
+          "weight": 25
+        },
+        {
+          "why": "10.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
           "score": 0,
           "points": 0,
-          "why": "29% of calls invalid"
-        },
-        {
-          "area": "Typical wait",
-          "weight": 25,
-          "score": 50,
-          "points": 12.5,
-          "why": "1.7 s typical wait"
-        },
-        {
-          "area": "Slow wait",
-          "weight": 10,
-          "score": 6,
-          "points": 0.6,
-          "why": "8.7 s for the slowest 1 in 10"
+          "weight": 10
         }
       ],
-      "missing": [],
+      "coverage": 100,
+      "minorOnly": 15,
       "strengths": [],
-      "weaknesses": [],
-      "name": "LFM2.5 8B-A1B (Q4_K_M)",
-      "modelClass": "mixture of experts",
-      "maker": "Liquid AI",
-      "licence": "LFM Open",
-      "source": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF",
-      "files": [
-        {
-          "name": "LFM2.5-8B-A1B-Q4_K_M.gguf",
-          "bytes": 5155564768,
-          "sha256": "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0"
-        }
-      ],
-      "sizeGigabytes": 5.16,
-      "turnsPassed": 0.6515,
-      "seriousMistakes": 7,
-      "minorOnly": 9,
-      "byKind": {
-        "requests": {
-          "passed": 5,
-          "total": 20
-        },
-        "questions": {
-          "passed": 4,
-          "total": 4
-        },
-        "cannotDo": {
-          "passed": 0,
-          "total": 1
-        },
-        "video": {
-          "passed": 8,
-          "total": 8
-        }
-      },
-      "toolCalls": 14,
-      "invalidToolCalls": 4,
-      "decisionMedianMs": 1733,
-      "decisionP90Ms": 8681,
-      "decisionMaxMs": 10000,
-      "generatedTokens": 18481,
-      "loadSeconds": 2.9,
-      "peakMemoryGigabytes": 6.2,
+      "toolCalls": 0,
+      "modelClass": "small",
       "passScores": [
-        29
-      ]
+        33,
+        21,
+        41
+      ],
+      "weaknesses": [
+        "56% of turns right"
+      ],
+      "loadSeconds": 0.5,
+      "turnsPassed": 0.5606,
+      "decisionMaxMs": 10000,
+      "decisionP90Ms": 10000,
+      "sizeGigabytes": 0.25,
+      "generatedTokens": 736,
+      "seriousMistakes": 7,
+      "decisionMedianMs": 581,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 1.14
     },
     {
       "byKind": {
@@ -4677,16 +4406,296 @@
       "weaknesses": []
     },
     {
+      "id": "lfm2-24b-a2b",
+      "name": "LFM2 24B-A2B (Q4_K_M)",
+      "files": [
+        {
+          "name": "LFM2-24B-A2B-Q4_K_M.gguf",
+          "bytes": 14415473952,
+          "sha256": "eb4d2d4d4e61b795726c2f526c4434ca6bc725ad7a783691b58681f025cf58f2"
+        }
+      ],
+      "maker": "Liquid AI",
+      "score": 15,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 4
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 3
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/LiquidAI/LFM2-24B-A2B-GGUF",
+      "licence": "LFM Open",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "53% of turns right",
+          "area": "Right outcome",
+          "score": 6,
+          "points": 2.7,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 27% of turns",
+          "area": "Serious mistakes",
+          "score": 0,
+          "points": 0,
+          "weight": 15
+        },
+        {
+          "why": "32% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 0,
+          "points": 0,
+          "weight": 5
+        },
+        {
+          "why": "1.9 s typical wait",
+          "area": "Typical wait",
+          "score": 48,
+          "points": 11.9,
+          "weight": 25
+        },
+        {
+          "why": "10.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 0,
+          "points": 0,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 13,
+      "strengths": [],
+      "toolCalls": 31,
+      "modelClass": "mixture of experts",
+      "passScores": [
+        15
+      ],
+      "weaknesses": [
+        "53% of turns right"
+      ],
+      "loadSeconds": 7.1,
+      "turnsPassed": 0.5303,
+      "decisionMaxMs": 10000,
+      "decisionP90Ms": 10000,
+      "sizeGigabytes": 14.42,
+      "generatedTokens": 8402,
+      "seriousMistakes": 9,
+      "decisionMedianMs": 1874,
+      "invalidToolCalls": 10,
+      "peakMemoryGigabytes": 16.23
+    },
+    {
+      "id": "minicpm5-1b",
+      "name": "MiniCPM5 1B (Q4_K_M)",
+      "files": [
+        {
+          "name": "MiniCPM5-1B-Q4_K_M.gguf",
+          "bytes": 688065920,
+          "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa"
+        }
+      ],
+      "maker": "OpenBMB",
+      "score": 14,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 3
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 1
+        },
+        "requests": {
+          "total": 20,
+          "passed": 1
+        },
+        "questions": {
+          "total": 4,
+          "passed": 3
+        }
+      },
+      "source": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "42% of turns right",
+          "area": "Right outcome",
+          "score": 0,
+          "points": 0,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 39% of turns",
+          "area": "Serious mistakes",
+          "score": 0,
+          "points": 0,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "3.0 s typical wait",
+          "area": "Typical wait",
+          "score": 34,
+          "points": 8.6,
+          "weight": 25
+        },
+        {
+          "why": "10.0 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 0,
+          "points": 0,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 12,
+      "strengths": [],
+      "toolCalls": 3,
+      "modelClass": "small",
+      "passScores": [
+        13,
+        14,
+        48
+      ],
+      "weaknesses": [
+        "42% of turns right"
+      ],
+      "loadSeconds": 0.4,
+      "turnsPassed": 0.4242,
+      "decisionMaxMs": 10000,
+      "decisionP90Ms": 10000,
+      "sizeGigabytes": 0.69,
+      "generatedTokens": 5592,
+      "seriousMistakes": 13,
+      "decisionMedianMs": 2999,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 2.67
+    },
+    {
+      "id": "smollm3-3b",
+      "name": "SmolLM3 3B (Q4_K_M)",
+      "files": [
+        {
+          "name": "SmolLM3-Q4_K_M.gguf",
+          "bytes": 1915305312,
+          "sha256": "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e"
+        }
+      ],
+      "maker": "Hugging Face",
+      "score": 11,
+      "byKind": {
+        "video": {
+          "total": 8,
+          "passed": 6
+        },
+        "cannotDo": {
+          "total": 1,
+          "passed": 0
+        },
+        "requests": {
+          "total": 20,
+          "passed": 0
+        },
+        "questions": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "source": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF",
+      "licence": "Apache-2.0",
+      "missing": [],
+      "reasons": [
+        {
+          "why": "53% of turns right",
+          "area": "Right outcome",
+          "score": 6,
+          "points": 2.7,
+          "weight": 45
+        },
+        {
+          "why": "serious mistakes on 24% of turns",
+          "area": "Serious mistakes",
+          "score": 3,
+          "points": 0.5,
+          "weight": 15
+        },
+        {
+          "why": "0% of calls invalid",
+          "area": "Clean tool calls",
+          "score": 100,
+          "points": 5,
+          "weight": 5
+        },
+        {
+          "why": "6.3 s typical wait",
+          "area": "Typical wait",
+          "score": 13,
+          "points": 3.3,
+          "weight": 25
+        },
+        {
+          "why": "9.8 s for the slowest 1 in 10",
+          "area": "Slow wait",
+          "score": 1,
+          "points": 0.1,
+          "weight": 10
+        }
+      ],
+      "coverage": 100,
+      "minorOnly": 15,
+      "strengths": [],
+      "toolCalls": 0,
+      "modelClass": "small",
+      "passScores": [
+        11,
+        6,
+        32
+      ],
+      "weaknesses": [
+        "53% of turns right"
+      ],
+      "loadSeconds": 1.6,
+      "turnsPassed": 0.5303,
+      "decisionMaxMs": 10000,
+      "decisionP90Ms": 9838,
+      "sizeGigabytes": 1.92,
+      "generatedTokens": 16646,
+      "seriousMistakes": 8,
+      "decisionMedianMs": 6290,
+      "invalidToolCalls": 0,
+      "peakMemoryGigabytes": 6.95
+    },
+    {
       "id": "raon-1-nano",
       "name": "Raon-1 nano 3B (Q4_K_M)",
-      "maker": "KRAFTON",
-      "error": "Couldn't run: llama.cpp b12283 doesn't support this model's architecture (\"raon1nano\") yet."
+      "error": "Couldn't run: llama.cpp b12283 doesn't support this model's architecture (\"raon1nano\") yet.",
+      "maker": "KRAFTON"
     },
     {
       "id": "nemotron-labs-dory-4b",
       "name": "Nemotron Labs Dory 1.0 4B (Q5_K_M)",
-      "maker": "NVIDIA",
-      "error": "Couldn't run: llama.cpp b12283 doesn't support this model's architecture (\"dory\") yet."
+      "error": "Couldn't run: llama.cpp b12283 doesn't support this model's architecture (\"dory\") yet.",
+      "maker": "NVIDIA"
     }
   ]
 }
