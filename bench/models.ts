@@ -24,11 +24,33 @@ export const OTHER_ENGINES: Record<string, { release: string; binary: string }> 
     // the pinned release and Unsloth's fork refuse it. Lives in `llama.cpp-b12973`.
     'qwen4-35b-a3b': { release: 'b12973', binary: join(CACHE_DIRECTORY, 'llama.cpp-b12973', 'llama-server') },
 }
+/**
+ * MLX builds run on oMLX (https://github.com/jundot/omlx), an OpenAI-compatible server on Apple's MLX, installed in its
+ * own Python environment beside llama.cpp, in `omlx` (see README, Run it). Approved exception (see AGENTS.md): llama.cpp
+ * is several times slower than MLX on some architectures on this Mac, Inkling 2 Mini's looped layers above all.
+ */
+export const OMLX_RELEASE = '0.8.5'
+export const OMLX_BINARY = join(CACHE_DIRECTORY, 'omlx', 'bin', 'omlx')
+export type Engine = 'llama.cpp' | 'oMLX'
 /** The server a model runs on, and what that build is called. */
-export const engineFor = (id: string): { release: string; binary: string } => OTHER_ENGINES[id] ?? { release: LLAMA_CPP_RELEASE, binary: LLAMA_SERVER_BINARY }
-/** Every downloaded model lives on the models drive, by kind (MODELS, default /Volumes/models): text models in text/gguf. */
+export const engineFor = (model: TextModel): { engine: Engine; release: string; binary: string } =>
+    model.engine === 'oMLX' ? { engine: 'oMLX', release: OMLX_RELEASE, binary: OMLX_BINARY } : { engine: 'llama.cpp', ...(OTHER_ENGINES[model.id] ?? { release: LLAMA_CPP_RELEASE, binary: LLAMA_SERVER_BINARY }) }
+/** Every downloaded model lives on the models drive, by kind (MODELS, default /Volumes/models): GGUF files in text/gguf, MLX builds in text/mlx. */
 export const MODELS_DIRECTORY = process.env.MODELS ?? '/Volumes/models'
 export const LLAMA_MODELS = join(MODELS_DIRECTORY, 'text', 'gguf')
+export const MLX_MODELS = join(MODELS_DIRECTORY, 'text', 'mlx')
+/** Where a model's weights are: its GGUF file (the first part of a split one), or an MLX build's whole folder. */
+export const modelPath = (model: TextModel): string =>
+    model.engine === 'oMLX' ? join(MLX_MODELS, model.repository.replace('/', '__')) : join(LLAMA_MODELS, model.repository.replace('/', '__'), model.file)
+/**
+ * Thinking off, where the engine's switch doesn't reach the model's chat template. Inkling 2's template reads only
+ * `reasoning_effort` (default 0.9, high) and ignores `enable_thinking`, so `--reasoning off` left it thinking before every
+ * action; "none" is its lowest effort (0.0), which its card says still lets it think a little.
+ */
+export const THINKING_OFF: Record<string, Record<string, unknown>> = {
+    'inkling-2-mini': { reasoning_effort: 'none' },
+    'inkling-2-mini-mlx': { reasoning_effort: 'none' },
+}
 
 /** Small dense models (around 4B) and mixture-of-experts models (about 1–4B active per word) are the two classes compared. */
 export type ModelClass = 'small' | 'mixture of experts' | 'cloud'
@@ -40,7 +62,10 @@ export interface TextModel {
     maker: string
     licence: string
     repository: string
+    /** The GGUF file; empty for an MLX build, which is the repository's whole folder. */
     file: string
+    /** Set for an MLX build, which runs on oMLX; GGUF files run on llama.cpp. */
+    engine?: 'oMLX'
     /** A cloud model, called through Outpost's model gateway: no file, no engine, no GPU. */
     cloud?: CloudSettings
 }
@@ -53,7 +78,12 @@ export interface CloudSettings {
     effort: string
 }
 
-const text = (id: string, name: string, repository: string, file: string): TextModel => ({ id, modelClass: MIXTURE_OF_EXPERTS.has(id) ? 'mixture of experts' : 'small', name, maker: MAKERS[id.split('-')[0]] ?? repository.split('/')[0], licence: LICENCES[id] ?? 'Apache-2.0', repository, file })
+const text = (id: string, name: string, repository: string, file: string): TextModel => {
+    const base = id.replace(/-mlx$/, '') // an MLX build is classed and credited like the model's GGUF
+    return { id, modelClass: MIXTURE_OF_EXPERTS.has(base) ? 'mixture of experts' : 'small', name, maker: MAKERS[base.split('-')[0]] ?? repository.split('/')[0], licence: LICENCES[base] ?? 'Apache-2.0', repository, file }
+}
+/** An MLX build of a model (id `<model>-mlx`): the repository's whole folder, on oMLX. */
+const mlx = (id: string, name: string, repository: string): TextModel => ({ ...text(id, name, repository, ''), engine: 'oMLX' })
 
 const MIXTURE_OF_EXPERTS = new Set(['ornith-1.5-35b-a3b', 'qwen3.5-35b-a3b', 'qwen3.6-35b-a3b', 'qwen4-35b-a3b', 'gpt-oss-20b', 'glm-4.7-flash', 'gemma-4-26b-a4b', 'nemotron-3.5-lightning', 'lfm2.5-8b-a1b', 'lfm2-24b-a2b', 'inkling-2-mini'])
 
@@ -127,6 +157,21 @@ export const TEXT_MODELS: TextModel[] = [
     // Added 2026-11-20 (Kevin). Inkling 2 Mini is a looped mixture-of-experts model (26.4B, 3.4B active); it runs on
     // Unsloth's llama.cpp build (OTHER_ENGINES above) until a llama.cpp release loads it.
     text('inkling-2-mini', 'Inkling 2 Mini 26B-A3B (UD-Q4_K_M)', 'unsloth/Inkling-2-Mini-GGUF', 'Inkling-2-Mini-UD-Q4_K_M.gguf'),
+    // The same model on MLX (2026-12-04): llama.cpp runs its looped layers as about 5,700-7,200 small GPU kernels a word
+    // (Qwen3.6 35B-A3B: 1,600), so on this Mac it writes 34 words a second at 20k words of context against 89 on oMLX and
+    // reads a turn at about 600 against 4,300. oQ4e keeps the release's NVFP4 experts and 8-bit attention, like UD-Q4_K_M;
+    // its bundled MTP drafter is never loaded (no speculative decoding).
+    mlx('inkling-2-mini-mlx', 'Inkling 2 Mini 26B-A3B (MLX oQ4e)', 'mlx-community/Inkling-2-Mini-oQ4e-mtp'),
+    // Added 2026-12-04 from a screen of every model with an MLX build at about its GGUF's precision (one pass each,
+    // then three for the small ones kept): those faster on oMLX that call tools as often and are no less accurate.
+    // The others stay GGUF only: no faster on oMLX (Qwen3.6, Gemma 4 26B-A4B), less accurate or calling fewer tools
+    // there (Phi-4-mini, Gemma 4 E2B, Ministral 3, GLM-4.7-Flash, LFM2 24B-A2B, Qwen3.5 0.8B/9B), faster only because
+    // llama.cpp's own long generations hit the limit (FunctionGemma, MiniCPM5 1B, SmolLM3), not loadable without
+    // running the model's own code (K2 Horizon), or not yet supported by oMLX (Qwen4).
+    mlx('qwen3.5-35b-a3b-mlx', 'Qwen3.5 35B-A3B (MLX 4-bit)', 'mlx-community/Qwen3.5-35B-A3B-4bit'),
+    mlx('gemma-4-e4b-mlx', 'Gemma 4 E4B (MLX 4-bit)', 'mlx-community/gemma-4-e4b-it-4bit'),
+    mlx('nemotron-3.5-bolt-e4b-mlx', 'Nemotron 3.5 Bolt E4B (MLX OptiQ 4-bit)', 'mlx-community/NVIDIA-Nemotron-3.5-Bolt-E4B-OptiQ-4bit'),
+    mlx('minicpm5-2b-q8-mlx', 'MiniCPM5 2B (MLX 8-bit)', 'mlx-community/MiniCPM5-2B-8bit'),
 ]
 
 /**

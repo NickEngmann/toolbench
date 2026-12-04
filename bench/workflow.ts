@@ -9,7 +9,7 @@
  * publish the median; mixture-of-experts models run one. A pass is kept under the script, the model's
  * file, the harness and Studio's tools, so a later run reuses it; "Run without cache" (force) redoes all.
  */
-import { ALL_MODELS, CLOUD_MODELS, TEXT_MODELS, LLAMA_MODELS, type TextModel } from '@bench/models'
+import { ALL_MODELS, CLOUD_MODELS, TEXT_MODELS, modelPath, type TextModel } from '@bench/models'
 import { DARKGRADE, ROOT, writeStudioConfig } from '@bench/studio-config'
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
@@ -53,7 +53,6 @@ const modelById = (id: string): TextModel => {
     if (!model) throw new Error(`unknown model ${id}`)
     return model
 }
-const modelFile = (model: TextModel) => join(LLAMA_MODELS, model.repository.replace('/', '__'), model.file)
 
 /** What makes two passes "the same": the script, the harness, and the Studio tools they ran against. */
 function inputKey(): string {
@@ -66,8 +65,12 @@ function inputKey(): string {
 }
 const modelStamp = (model: TextModel) => {
     if (model.cloud) return `${model.cloud.provider}:${model.cloud.model}:${model.cloud.effort}`
-    const path = modelFile(model)
-    return existsSync(path) ? `${statSync(path).size}:${statSync(path).mtimeMs}` : 'missing'
+    const path = modelPath(model)
+    if (!existsSync(path)) return 'missing'
+    if (!statSync(path).isDirectory()) return `${statSync(path).size}:${statSync(path).mtimeMs}`
+    // An MLX build is its folder: every file's size and the newest change.
+    const files = readdirSync(path, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => statSync(join(entry.parentPath, entry.name)))
+    return `${files.reduce((sum, file) => sum + file.size, 0)}:${Math.max(...files.map(file => file.mtimeMs))}`
 }
 
 /** The parts of a recorded perfect-run snapshot the published file keeps. */

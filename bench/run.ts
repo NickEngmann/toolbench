@@ -4,15 +4,15 @@
  * publishes the model's median into results/toolbench.json. `--median` publishes it from passes already
  * run, and `--perfect` records the perfect run every pass starts its turns from.
  *
- * Each model runs alone on llama-server with its defaults. The script's turns are sent one at a time,
- * word for word, as one conversation, with Studio's system prompt and Studio's real tools (loaded from
+ * Each model runs alone on its engine (llama-server for GGUF files, oMLX for MLX builds) with its defaults.
+ * The script's turns are sent one at a time, word for word, as one conversation, with Studio's system prompt and Studio's real tools (loaded from
  * the darkgrade checkout). Every tool call runs against the simulated camera, and each turn is checked
  * against the answer key. See AGENTS.md "Bench conventions".
  */
 import { withGpu } from '@bench/gpu-lock'
 import { ANSWER_KEY, type Mistake, type ToolCall, type TurnOutcome, turnCredit } from '@bench/answer-key'
-import { type RunningServer, startServer } from '@bench/engines'
-import { ALL_MODELS, withEffort, DROPPED_MODELS, engineFor, LLAMA_MODELS, LLAMA_SERVER_BINARY, TEXT_MODELS, type TextModel } from '@bench/models'
+import { type RunningServer, startOmlx, startServer } from '@bench/engines'
+import { ALL_MODELS, withEffort, DROPPED_MODELS, engineFor, LLAMA_SERVER_BINARY, modelPath as weightsOf, OMLX_BINARY, TEXT_MODELS, THINKING_OFF, type TextModel } from '@bench/models'
 import { cloudStep, effortUsed, findLowest } from '@bench/cloud'
 import { SCRIPT_PATH, scriptTurns } from '@bench/script'
 import { cameraService } from '@main/camera-service'
@@ -25,7 +25,7 @@ import { failModel, finishModel, startModel, stepDone, stopModel, stopRequested 
 import type { StudioViewState } from '@shared/ipc'
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import * as z from 'zod/v4'
@@ -84,7 +84,7 @@ interface Step {
 }
 
 /** One streamed chat completion with Studio's tools, timed. */
-async function step(url: string, messages: ChatMessage[], signal: AbortSignal): Promise<Step> {
+async function step(url: string, messages: ChatMessage[], signal: AbortSignal, model?: string): Promise<Step> {
     const startedMs = performance.now()
     // A cloud model ("cloud:<id>"): one whole reply through Outpost's model gateway (bench/cloud.ts).
     const cloud = url.startsWith('cloud:') ? ALL_MODELS.find(model => model.id === url.slice(6))?.cloud : undefined
@@ -98,7 +98,8 @@ async function step(url: string, messages: ChatMessage[], signal: AbortSignal): 
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         // One slot for every request, as Studio does: a turn cut off at the limit must not send the next to an empty slot that re-reads everything.
-        body: JSON.stringify({ messages, tools: OPENAI_TOOLS, stream: true, id_slot: 0 }),
+        // oMLX (which needs the model's name) reports token counts in OpenAI's usage, sent only when asked for.
+        body: JSON.stringify({ ...(model ? { model, stream_options: { include_usage: true } } : {}), messages, tools: OPENAI_TOOLS, stream: true, id_slot: 0 }),
         signal,
     })
     if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`)
@@ -115,6 +116,10 @@ async function step(url: string, messages: ChatMessage[], signal: AbortSignal): 
                 record.promptTokens = event.timings.prompt_n
                 record.generatedTokens = event.timings.predicted_n
                 record.generatedTokensPerSecond = event.timings.predicted_per_second
+            } else if (event.usage) {
+                record.promptTokens = event.usage.prompt_tokens ?? null
+                record.generatedTokens = event.usage.completion_tokens ?? null
+                record.generatedTokensPerSecond = event.usage.generation_tokens_per_second ?? null
             }
             const delta = event.choices?.[0]?.delta ?? {}
             if (record.firstTokenMs === null && (delta.content || delta.reasoning_content || delta.tool_calls)) record.firstTokenMs = performance.now() - startedMs
@@ -175,7 +180,7 @@ interface TurnRecord {
 }
 
 /** One turn: the script's words appended to the conversation so far, as Studio's assistant hears them. */
-async function runTurn(url: string, conversation: ChatMessage[], text: string): Promise<Omit<TurnRecord, 'turn' | 'said' | 'kind' | 'expected' | 'passed' | 'failures' | 'credit'>> {
+async function runTurn(url: string, conversation: ChatMessage[], text: string, model?: string): Promise<Omit<TurnRecord, 'turn' | 'said' | 'kind' | 'expected' | 'passed' | 'failures' | 'credit'>> {
     const startedMs = performance.now()
     conversation.push({ role: 'user', content: `${text}\n\nCAMERA NOW: ${JSON.stringify(cameraStatus())}` })
     const calls: ToolCall[] = []
@@ -191,7 +196,7 @@ async function runTurn(url: string, conversation: ChatMessage[], text: string): 
         for (let index = 0; index < MAXIMUM_STEPS; index++) {
             let result: Step
             try {
-                result = await step(url, conversation, afterAction ?? deciding)
+                result = await step(url, conversation, afterAction ?? deciding, model)
             } catch (error) {
                 timedOut = !afterAction && deciding.aborted
                 reply = timedOut || afterAction?.aborted ? reply : `(error: ${error instanceof Error ? error.message : String(error)})`
@@ -237,11 +242,15 @@ function ensureFrame(): void {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720', '-vf', 'eq=brightness=-0.22:contrast=0.55', '-frames:v', '1', FRAME_PATH])
 }
 
+/** Every engine process on the Mac: a llama-server, or an oMLX server (a Python script, `python … omlx serve`). */
 function runningEngines(): string[] {
     return execFileSync('ps', ['-Ao', 'pid=,args='])
         .toString()
         .split('\n')
-        .filter(line => (line.trim().split(/\s+/)[1] ?? '').split('/').at(-1) === 'llama-server')
+        .filter(line => {
+            const [command, ...rest] = line.trim().split(/\s+/).slice(1, 4).map(part => part.split('/').at(-1))
+            return command === 'llama-server' || (command === 'omlx' && rest[0] === 'serve') || (rest[0] === 'omlx' && rest[1] === 'serve')
+        })
 }
 
 /**
@@ -249,11 +258,11 @@ function runningEngines(): string[] {
  * Darkgrade Studio does when it loads a model, so the first turn isn't timed on a one-off read that
  * big dense models can't finish inside the limit. Same for every model.
  */
-async function warmUp(url: string): Promise<void> {
+async function warmUp(url: string, model?: string): Promise<void> {
     await fetch(`${url}/v1/chat/completions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: [{ role: 'system', content: AGENT_INSTRUCTIONS }, { role: 'user', content: 'Ready?' }], tools: OPENAI_TOOLS, max_tokens: 1, id_slot: 0 }),
+        body: JSON.stringify({ ...(model ? { model } : {}), messages: [{ role: 'system', content: AGENT_INSTRUCTIONS }, { role: 'user', content: 'Ready?' }], tools: OPENAI_TOOLS, max_tokens: 1, id_slot: 0 }),
     })
 }
 
@@ -271,15 +280,18 @@ interface PassResult {
 /** One pass of the script; small models run three passes and publish the median (see main). */
 async function benchmarkModel(model: TextModel, pass: number, passes: number): Promise<PassResult> {
     if (model.cloud) return measure(model, pass, passes, null, `cloud:${model.id}`)
-    // The GPU is measured alone: another llama-server (Voicebench, Outpost's local models) is waited out, an hour at most.
+    // The GPU is measured alone: another engine (Voicebench, Outpost's local models) is waited out, an hour at most.
     for (let waited = 0; runningEngines().length; waited += 2000) {
-        if (waited >= 3_600_000) throw new Error('another llama-server is still running after an hour, refusing to measure')
-        if (waited % 60_000 === 0) console.log(`progress {"note":"waiting for another llama-server to stop before measuring"}`)
+        if (waited >= 3_600_000) throw new Error('another engine is still running after an hour, refusing to measure')
+        if (waited % 60_000 === 0) console.log(`progress {"note":"waiting for another engine to stop before measuring"}`)
         await new Promise(resolve => setTimeout(resolve, 2000))
     }
-    const modelPath = join(LLAMA_MODELS, model.repository.replace('/', '__'), model.file)
+    const modelPath = weightsOf(model)
     startModel(model.id, scriptTurns().length, passes > 1 ? `Pass ${pass} of ${passes}: loading the model` : undefined)
-    const server: RunningServer = await startServer(modelPath, undefined, join(RAW_DIRECTORY, `${model.id}.server.log`), SERVER_SETTINGS, engineFor(model.id).binary)
+    const logPath = join(RAW_DIRECTORY, `${model.id}.server.log`)
+    const engine = engineFor(model)
+    const server: RunningServer =
+        engine.engine === 'oMLX' ? await startOmlx(modelPath, logPath, THINKING_OFF[model.id], engine.binary) : await startServer(modelPath, undefined, logPath, SERVER_SETTINGS, engine.binary, THINKING_OFF[model.id])
     return measure(model, pass, passes, server, server.url, modelPath)
 }
 
@@ -292,7 +304,7 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
     cameraService.useFrame(FRAME_PATH)
     studioView.report({ ...STARTING_VIEW })
     const conversation: ChatMessage[] = [{ role: 'system', content: AGENT_INSTRUCTIONS }]
-    if (server) await warmUp(url)
+    if (server) await warmUp(url, server.modelName)
     else if (model.cloud) await findLowest(model.cloud, AGENT_INSTRUCTIONS, OPENAI_TOOLS)
     const perfect = JSON.parse(readFileSync(PERFECT_PATH, 'utf8')) as Record<string, { camera: CameraSnapshot; view: StudioViewState }>
     try {
@@ -305,7 +317,7 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
             studioView.report({ ...perfect[turn].view })
             const before = { camera: structuredClone(cameraService.getState()), view: { ...studioView.getState()! } }
             const eventCount = cameraService.events.length
-            const result = await runTurn(url, conversation, text)
+            const result = await runTurn(url, conversation, text, server?.modelName)
             const after = { camera: structuredClone(cameraService.getState()), view: { ...studioView.getState()! } }
             const outcome: TurnOutcome = { before, after, events: cameraService.events.slice(eventCount), calls: result.calls, reply: result.reply }
             const mistakes: Mistake[] = [...(result.timedOut ? [{ severity: 'serious' as const, reason: `took longer than ${TURN_LIMIT_MS / 1000} s to decide` }] : []), ...expectation.check(outcome)]
@@ -320,7 +332,7 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
     } finally {
         await server?.stop()
     }
-    if (server && runningEngines().length) throw new Error('llama-server did not exit')
+    if (server && runningEngines().length) throw new Error(`${engineFor(model).engine} did not exit`)
     // A cloud model whose requests failed has no score: the vendor or the gateway refused, not the model.
     const refused = model.cloud && records.find(record => record.reply.startsWith('(error:'))
     if (refused) throw new Error(`${model.name}: ${refused.reply.slice(8, 400)}`)
@@ -341,6 +353,7 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
         id: model.id,
         ...scored,
         name: model.cloud ? withEffort(model.name, effortUsed(model.cloud)) : model.name,
+        ...(model.cloud ? {} : { engine: { name: engineFor(model).engine, release: engineFor(model).release } }),
         modelClass: model.modelClass,
         maker: model.maker,
         licence: model.licence,
@@ -362,8 +375,9 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
         decisionMaxMs: percentile(decisions, 1),
         generatedTokens: records.reduce((sum, record) => sum + record.generatedTokens, 0),
         loadSeconds: server ? Number((server.loadMs / 1000).toFixed(1)) : null,
-        // macOS leaves the memory-mapped model file out of a process's footprint, so it's added back.
-        peakMemoryGigabytes: server ? Number(((server.peakFootprintBytes + statSync(modelPath).size) / 1e9).toFixed(2)) : null,
+        // macOS leaves llama.cpp's memory-mapped model file out of a process's footprint, so it's added back; MLX copies
+        // the weights into its own (GPU) memory, which the footprint already counts.
+        peakMemoryGigabytes: server ? Number(((server.peakFootprintBytes + (model.engine === 'oMLX' ? 0 : statSync(modelPath).size)) / 1e9).toFixed(2)) : null,
     }
     return { row, turns: records }
 }
@@ -371,8 +385,9 @@ async function measure(model: TextModel, pass: number, passes: number, server: R
 /** A failure as it's published: the plain reason, and no paths from the machine that ran it. */
 function publishableError(message: string, model: TextModel): string {
     const log = existsSync(join(RAW_DIRECTORY, `${model.id}.server.log`)) ? readFileSync(join(RAW_DIRECTORY, `${model.id}.server.log`), 'utf8') : ''
-    const architecture = log.match(/unknown model architecture: '([^']+)'/)?.[1]
-    if (architecture) return `Couldn't run: llama.cpp ${engineFor(model.id).release} doesn't support this model's architecture ("${architecture}") yet.`
+    const architecture = log.match(/unknown model architecture: '([^']+)'/)?.[1] ?? log.match(/Model type (\S+) not supported/)?.[1]
+    if (architecture) return `Couldn't run: ${engineFor(model).engine} ${engineFor(model).release} doesn't support this model's architecture ("${architecture}") yet.`
+    if (/requires importing and running a custom module/.test(message)) return `Couldn't run: ${engineFor(model).engine} ${engineFor(model).release} would have to run the model's own code to load it, which the benchmark doesn't allow.`
     return message.replaceAll(ROOT, '.').replaceAll(homedir(), '~')
 }
 
@@ -401,8 +416,16 @@ function command(binary: string, ...argumentsGiven: string[]): string {
     return `${result.stdout ?? ''}${result.stderr ?? ''}`.trim()
 }
 
-/** A model in numbered parts (`…-00001-of-00002.gguf`, which llama.cpp loads by its first) is every part; else its one file. */
+/**
+ * A model's files: an MLX build's folder is every file in it (what its repository downloads); a GGUF in numbered
+ * parts (`…-00001-of-00002.gguf`, which llama.cpp loads by its first) is every part; else its one file.
+ */
 function modelParts(first: string): string[] {
+    if (statSync(first).isDirectory())
+        return readdirSync(first, { recursive: true, withFileTypes: true })
+            .filter(entry => entry.isFile() && !entry.name.startsWith('.') && !join(entry.parentPath, entry.name).includes('/.'))
+            .map(entry => join(entry.parentPath, entry.name))
+            .sort()
     const split = first.match(/^(.*-)00001-of-(\d{5})\.gguf$/)
     if (!split) return [first]
     return Array.from({ length: Number(split[2]) }, (_, index) => `${split[1]}${String(index + 1).padStart(5, '0')}-of-${split[2]}.gguf`)
@@ -421,7 +444,11 @@ async function runDetails(): Promise<Record<string, unknown>> {
             cores: Number(command('sysctl', '-n', 'hw.ncpu')),
             macOS: `${command('sw_vers', '-productVersion')} (${command('sw_vers', '-buildVersion')})`,
         },
-        engines: { llamaServer: command(LLAMA_SERVER_BINARY, '--version').match(/version: [^\n]+/)?.[0] ?? 'unknown', harness: `bun ${process.versions.bun}` },
+        engines: {
+            llamaServer: command(LLAMA_SERVER_BINARY, '--version').match(/version: [^\n]+/)?.[0] ?? 'unknown',
+            ...(existsSync(OMLX_BINARY) ? { omlx: command(OMLX_BINARY, '--version').split('\n').at(-1) ?? 'unknown' } : {}),
+            harness: `bun ${process.versions.bun}`,
+        },
         input: {
             script: 'script/video-script.md',
             scriptSha256: await sha256(SCRIPT_PATH),
@@ -430,7 +457,7 @@ async function runDetails(): Promise<Record<string, unknown>> {
         },
         dropped: DROPPED_MODELS,
         method: {
-            settings: "Each model on llama-server with its defaults except two settings, the same for all: thinking off (`--reasoning off`), because a voice app has to act at once; and a 64k context (`--ctx-size 65536`), which holds the longest conversation (about 43k tokens) without a model reserving memory for its whole context window, so memory used reflects the model. The only other arguments are the model file and a port; requests carry no sampling options.",
+            settings: "Each GGUF model on llama-server with its defaults except two settings, the same for all: thinking off (`--reasoning off`), because a voice app has to act at once; and a 64k context (`--ctx-size 65536`), which holds the longest conversation (about 43k tokens) without a model reserving memory for its whole context window, so memory used reflects the model. The only other arguments are the model file and a port; requests carry no sampling options. Inkling 2's chat template ignores that switch and reads only its reasoning effort, so it gets its lowest effort (`none`) instead. MLX builds (named MLX) run on oMLX with its defaults and the same thinking off; it sizes its cache to the conversation, so needs no context setting. Neither engine drafts tokens ahead (no speculative decoding).",
             input: "The script's turns, word for word (a perfect transcript), sent one at a time as one conversation. Each turn also carries the camera's current status, as Darkgrade Studio's assistant does. The system prompt is Studio's assistant prompt plus one line saying the person is filming.",
             tools: "Darkgrade Studio's own tool library, unchanged, running against a simulated camera that starts as the script's setup describes. Up to five model calls per turn, as in Studio.",
             accuracy: "Each turn is checked against the answer key by outcome: where the camera and Studio end up, not which tools were used. Lookups never count against a model and an answer's wording isn't graded. Mistakes are serious (ruins a take or your work: recording started or stopped at the wrong time, an unasked photo or download, the wrong file, the picture changed mid-take, a mode change not made, a false claim) or minor (a small adjustment missed or off, a harmless extra). A turn counts 1 when right, ½ with only minor mistakes, 0 with any serious one.",
@@ -438,7 +465,7 @@ async function runDetails(): Promise<Record<string, unknown>> {
             timeLimit: `${TURN_LIMIT_MS / 1000} s for every model to decide: its first action, or its answer when it shouldn't act (read-only lookups first count toward it). Past it, the turn is cut off and counts as wrong and as a ${TURN_LIMIT_MS / 1000} s wait. As in Darkgrade Studio, a tool runs as soon as it's called and the short reply comes afterwards, so the reply isn't timed.`,
             score: 'A 0–100 score from fixed scales, so it doesn\'t change when other models are added: right outcome (45%: half the turns\' credit scores 0, all of it 100), serious mistakes (15%: on a quarter of turns scores 0, none 100), clean tool calls (5%: one call in five invalid scores 0, none 100), typical wait (25%: 10 s scores 0, 0.3 s scores 100) and slow wait, the slowest 1 in 10 (10%: 10 s scores 0, 1 s scores 100), waits on a log scale.',
             cloud: "Cloud models (shown only in the table, behind its switch) are the 12 Outpost offers, each vendor's four tiers, called through Outpost's model gateway: OpenAI's and Anthropic's on Amazon Bedrock, Google's on Google Cloud. Each runs once at its vendor's lowest effort (named in the model's name), the nearest a cloud model comes to thinking off. Their waits include the network and the vendor's queue, so they are not this Mac's speed; they have no download, memory or load time.",
-            isolation: 'One model at a time. The run refuses to start a model while another llama-server is alive, and confirms each has exited.',
+            isolation: 'One model at a time. The run refuses to start a model while another engine (llama-server or oMLX) is alive, and confirms each has exited. Each oMLX start gets fresh settings and an empty cache, removed when it stops.',
             runs: 'Small models run the script three times, each in a fresh process, and publish the run with the median score; one run can swing by 10–20 points for them, because one early choice carries through the conversation. Mixture-of-experts models run once.',
         },
     }
@@ -500,7 +527,7 @@ async function main(): Promise<void> {
             // An error never replaces a published score: the model keeps its last good row (the run still fails).
             const kept = rows.get(model.id)
             rows.set(model.id, typeof kept?.score === 'number' ? { ...kept, lastError: message } : { id: model.id, name: model.name, maker: model.maker, error: message })
-            if (runningEngines().length) throw new Error(`stopping: llama-server still running after ${model.id} failed`)
+            if (runningEngines().length) throw new Error(`stopping: an engine is still running after ${model.id} failed`)
         }
         const ordered = [...rows.values()].sort((first, second) => Number(second.score ?? -1) - Number(first.score ?? -1))
         writeFileSync(RESULTS_PATH, `${JSON.stringify({ ...details, models: ordered }, null, 2)}\n`)
