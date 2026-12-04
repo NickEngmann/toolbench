@@ -7,7 +7,7 @@
  *   bun run typecheck:bench     type-check the harness against Studio's code
  */
 import { spawnSync } from 'node:child_process'
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 export const ROOT = resolve(import.meta.dirname, '..')
@@ -21,6 +21,15 @@ export function writeStudioConfig(): string {
     if (!existsSync(join(DARKGRADE, 'apps', 'studio', 'node_modules', 'zod')) && !existsSync(join(DARKGRADE, 'node_modules', 'zod'))) {
         const installed = spawnSync('bun', ['install'], { cwd: DARKGRADE, stdio: 'inherit' })
         if (installed.status !== 0) throw new Error(`bun install failed in ${DARKGRADE}`)
+    }
+    // Slate's package exports name its built dist/ (darkgrade #113), so Studio's imports of @darkgrade/slate need it
+    // built: once per darkgrade commit (the commit is kept beside the build).
+    const slate = join(DARKGRADE, 'packages', 'slate'), stamp = join(slate, 'dist', '.toolbench-commit')
+    const head = spawnSync('git', ['-C', DARKGRADE, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim()
+    if (existsSync(join(slate, 'package.json')) && (!existsSync(stamp) || readFileSync(stamp, 'utf8') !== head)) {
+        const built = spawnSync('bun', ['run', 'build'], { cwd: slate, stdio: 'inherit' })
+        if (built.status !== 0) throw new Error(`Building Slate failed in ${slate}`)
+        writeFileSync(stamp, head)
     }
     const zod = existsSync(join(DARKGRADE, 'apps', 'studio', 'node_modules', 'zod')) ? join(DARKGRADE, 'apps', 'studio', 'node_modules', 'zod', 'v4') : join(DARKGRADE, 'node_modules', 'zod', 'v4')
     writeFileSync(
