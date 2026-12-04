@@ -162,16 +162,20 @@ export const TEXT_MODELS: TextModel[] = [
     // reads a turn at about 600 against 4,300. oQ4e keeps the release's NVFP4 experts and 8-bit attention, like UD-Q4_K_M;
     // its bundled MTP drafter is never loaded (no speculative decoding).
     mlx('inkling-2-mini-mlx', 'Inkling 2 Mini 26B-A3B (MLX oQ4e)', 'mlx-community/Inkling-2-Mini-oQ4e-mtp'),
-    // Added 2026-12-04 from a screen of every model with an MLX build at about its GGUF's precision (one pass each,
-    // then three for the small ones kept): those faster on oMLX that call tools as often and are no less accurate.
-    // The others stay GGUF only: no faster on oMLX (Qwen3.6, Gemma 4 26B-A4B), less accurate or calling fewer tools
-    // there (Phi-4-mini, Gemma 4 E2B, Ministral 3, GLM-4.7-Flash, LFM2 24B-A2B, Qwen3.5 0.8B/9B), faster only because
-    // llama.cpp's own long generations hit the limit (FunctionGemma, MiniCPM5 1B, SmolLM3), not loadable without
-    // running the model's own code (K2 Horizon), or not yet supported by oMLX (Qwen4).
+    // Added 2026-12-04 from a screen of every local model here on oMLX (one pass each, three for the small ones kept, two
+    // for the close calls): those faster on oMLX that call tools as often and are no less accurate. Qwen4 is slower to
+    // write on oMLX but reads each turn 2.6x faster, which is most of the wait. The others stay GGUF only: no faster on oMLX
+    // (Qwen3.6 35B-A3B and gpt-oss 20B over two passes, Gemma 4 26B-A4B), less accurate or calling fewer tools there
+    // (Phi-4-mini, Gemma 4 E2B, Ministral 3, GLM-4.7-Flash, LFM2 24B-A2B, Nemotron 3.5 Lightning, Qwen3.5 0.8B/9B, Qwen3 4B,
+    // Spark-X2.6 1.7B, G9v3 3B, Jan v3.5 4B), faster only because llama.cpp's own long generations hit the limit
+    // (FunctionGemma, MiniCPM5 1B, SmolLM3), calling no tools on either engine (xLAM-2 3B/8B), refusing thinking off (K2
+    // Horizon), needing the model's own code to load (Raon-1 nano) or not supported (Nemotron Labs Dory). Underdog Poodle 4B
+    // was faster and as accurate on a 4-bit build converted from its weights, but no MLX build of it is published.
     mlx('qwen3.5-35b-a3b-mlx', 'Qwen3.5 35B-A3B (MLX 4-bit)', 'mlx-community/Qwen3.5-35B-A3B-4bit'),
     mlx('gemma-4-e4b-mlx', 'Gemma 4 E4B (MLX 4-bit)', 'mlx-community/gemma-4-e4b-it-4bit'),
     mlx('nemotron-3.5-bolt-e4b-mlx', 'Nemotron 3.5 Bolt E4B (MLX OptiQ 4-bit)', 'mlx-community/NVIDIA-Nemotron-3.5-Bolt-E4B-OptiQ-4bit'),
     mlx('minicpm5-2b-q8-mlx', 'MiniCPM5 2B (MLX 8-bit)', 'mlx-community/MiniCPM5-2B-8bit'),
+    mlx('qwen4-35b-a3b-mlx', 'Qwen4 35B-A3B (MLX 4-bit)', 'mlx-community/Qwen4-35B-A3B-4bit'),
 ]
 
 /**
