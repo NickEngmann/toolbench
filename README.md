@@ -19,7 +19,8 @@ English only for now.
 - Every model runs locally with llama.cpp's `llama-server` and its default settings, one at a time, except
   that thinking is off for every model (`--reasoning off`), because a voice app has to act at once, and every
   model gets a 64k context (`--ctx-size 65536`), which holds the longest conversation without a model
-  reserving memory for its whole context window.
+  reserving memory for its whole context window. Inkling 2's chat template ignores `--reasoning off` and reads
+  only its reasoning effort, so it gets its lowest, `none`.
 - Small models run the script three times and publish the median run, because one run can swing by 10–20
   points; mixture-of-experts models run once.
 - Each turn starts from where a perfect run would be, so one mistake isn't counted twice.

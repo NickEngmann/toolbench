@@ -12,7 +12,7 @@
 import { withGpu } from '@bench/gpu-lock'
 import { ANSWER_KEY, type Mistake, type ToolCall, type TurnOutcome, turnCredit } from '@bench/answer-key'
 import { type RunningServer, startServer } from '@bench/engines'
-import { ALL_MODELS, withEffort, DROPPED_MODELS, engineFor, LLAMA_MODELS, LLAMA_SERVER_BINARY, TEXT_MODELS, type TextModel } from '@bench/models'
+import { ALL_MODELS, withEffort, DROPPED_MODELS, engineFor, LLAMA_MODELS, LLAMA_SERVER_BINARY, TEXT_MODELS, THINKING_OFF, type TextModel } from '@bench/models'
 import { cloudStep, effortUsed, findLowest } from '@bench/cloud'
 import { SCRIPT_PATH, scriptTurns } from '@bench/script'
 import { cameraService } from '@main/camera-service'
@@ -279,7 +279,7 @@ async function benchmarkModel(model: TextModel, pass: number, passes: number): P
     }
     const modelPath = join(LLAMA_MODELS, model.repository.replace('/', '__'), model.file)
     startModel(model.id, scriptTurns().length, passes > 1 ? `Pass ${pass} of ${passes}: loading the model` : undefined)
-    const server: RunningServer = await startServer(modelPath, undefined, join(RAW_DIRECTORY, `${model.id}.server.log`), SERVER_SETTINGS, engineFor(model.id).binary)
+    const server: RunningServer = await startServer(modelPath, undefined, join(RAW_DIRECTORY, `${model.id}.server.log`), SERVER_SETTINGS, engineFor(model.id).binary, THINKING_OFF[model.id])
     return measure(model, pass, passes, server, server.url, modelPath)
 }
 
@@ -430,7 +430,7 @@ async function runDetails(): Promise<Record<string, unknown>> {
         },
         dropped: DROPPED_MODELS,
         method: {
-            settings: "Each model on llama-server with its defaults except two settings, the same for all: thinking off (`--reasoning off`), because a voice app has to act at once; and a 64k context (`--ctx-size 65536`), which holds the longest conversation (about 43k tokens) without a model reserving memory for its whole context window, so memory used reflects the model. The only other arguments are the model file and a port; requests carry no sampling options.",
+            settings: "Each model on llama-server with its defaults except two settings, the same for all: thinking off (`--reasoning off`), because a voice app has to act at once; and a 64k context (`--ctx-size 65536`), which holds the longest conversation (about 43k tokens) without a model reserving memory for its whole context window, so memory used reflects the model. The only other arguments are the model file and a port; requests carry no sampling options. Inkling 2's chat template ignores that switch and reads only its reasoning effort, so it gets its lowest, `none` (`--chat-template-kwargs`).",
             input: "The script's turns, word for word (a perfect transcript), sent one at a time as one conversation. Each turn also carries the camera's current status, as Darkgrade Studio's assistant does. The system prompt is Studio's assistant prompt plus one line saying the person is filming.",
             tools: "Darkgrade Studio's own tool library, unchanged, running against a simulated camera that starts as the script's setup describes. Up to five model calls per turn, as in Studio.",
             accuracy: "Each turn is checked against the answer key by outcome: where the camera and Studio end up, not which tools were used. Lookups never count against a model and an answer's wording isn't graded. Mistakes are serious (ruins a take or your work: recording started or stopped at the wrong time, an unasked photo or download, the wrong file, the picture changed mid-take, a mode change not made, a false claim) or minor (a small adjustment missed or off, a harmless extra). A turn counts 1 when right, ½ with only minor mistakes, 0 with any serious one.",

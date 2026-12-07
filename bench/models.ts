@@ -26,6 +26,15 @@ export const OTHER_ENGINES: Record<string, { release: string; binary: string }> 
 }
 /** The server a model runs on, and what that build is called. */
 export const engineFor = (id: string): { release: string; binary: string } => OTHER_ENGINES[id] ?? { release: LLAMA_CPP_RELEASE, binary: LLAMA_SERVER_BINARY }
+/**
+ * Thinking off, where `--reasoning off` doesn't reach the model's chat template. Inkling 2's template reads only
+ * `reasoning_effort` (default 0.9, high) and ignores `enable_thinking`, so with `--reasoning off` alone its prompt said
+ * "Thinking effort level: 0.9" and it reasoned before every action. "none" is its lowest effort (0.0), which its card
+ * says still lets it think a little. Passed as a chat-template argument (`--chat-template-kwargs`).
+ */
+export const THINKING_OFF: Record<string, Record<string, unknown>> = {
+    'inkling-2-mini': { reasoning_effort: 'none' },
+}
 /** Every downloaded model lives on the models drive, by kind (MODELS, default /Volumes/models): text models in text/gguf. */
 export const MODELS_DIRECTORY = process.env.MODELS ?? '/Volumes/models'
 export const LLAMA_MODELS = join(MODELS_DIRECTORY, 'text', 'gguf')

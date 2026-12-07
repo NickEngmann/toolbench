@@ -111,12 +111,12 @@ export async function startEngine(launch: EngineLaunch): Promise<RunningServer> 
 }
 
 /** Launches llama-server with only what it must be told: the model, its projector and a port. */
-export async function startServer(modelPath: string, projectorPath: string | undefined, logPath: string, extraArguments: string[] = [], binary = LLAMA_SERVER_BINARY): Promise<RunningServer> {
+export async function startServer(modelPath: string, projectorPath: string | undefined, logPath: string, extraArguments: string[] = [], binary = LLAMA_SERVER_BINARY, templateArguments: Record<string, unknown> = {}): Promise<RunningServer> {
     const port = await freePort()
     const projector = projectorPath ? ['--mmproj', projectorPath] : []
     return startEngine({
         command: binary,
-        arguments: ['--model', modelPath, ...projector, '--host', '127.0.0.1', '--port', String(port), '--no-webui', ...extraArguments],
+        arguments: ['--model', modelPath, ...projector, '--host', '127.0.0.1', '--port', String(port), '--no-webui', ...extraArguments, ...(Object.keys(templateArguments).length ? ['--chat-template-kwargs', JSON.stringify(templateArguments)] : [])],
         port,
         logPath,
         healthPath: '/health',
